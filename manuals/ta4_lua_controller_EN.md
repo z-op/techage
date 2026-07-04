@@ -349,7 +349,11 @@ In addition to Lua standard function the Lua Controller provides the following f
 - `$get_gametime()` - Returns the time, in seconds, since the world was created
 - `$time_as_str()` - Read the time of day (ingame) as text string in 24h format, like "18:45"
 - `$time_as_num()` - Read the time of day (ingame) as integer number in 24h format, like 1845
+- `$real_time_as_str()` - Read the real server time as text string in 24h format, like "18:45"
+- `$real_time_as_num()` - Read the real server time as integer number in 24h format, like 1845
 - `$get_input(num)` - Read an input value provided by an external block with the given number _num_. The block has to be configured with the number of the controller to be able to send status messages (on/off commands) to the controller.  _num_ is the number (data type string) of the remote block, like "1234".
+- `$get_next_input()` - Similar to $get_input(), but also returns the input node number. This function deletes the input and returns nil if no further input is available.
+  Example: `num, state = $get_next_input()`
 
 #### Input Example
 - A Player Detector with number "456" is configured to send on/off commands to the TA4 Lua Controller  with number "345".
@@ -492,7 +496,12 @@ Messages are used to transport data between Controllers. Messages can contain ar
   `descr = $item_description(str)`
 
 * `$display(num, row, text)` Send a text string to the display with number _num_. _row_ is the display row, a value from 1 to 5, or 0 to add the text string at the bottom (scroll screen mode).  _text_ is the string to be displayed.  If the first char of the string is a blank, the text will be horizontally centered.
+* `$display2(num, row, text)` Alternative display function with different control char. If the first char of the string is a tab (`\t`), the text will be horizontally centered.
 * `$clear_screen(num)` Clear the screen of the display with number _num_.
+* `$set_filter(num, slot, val)` Turn on/off a Distributor filter slot. _slot_ is the color name (e.g. "red", "green", "blue"), _val_ is "on" or "off".
+  Example: `$set_filter("1234", "red", "off")`
+* `$get_filter(num, slot)` Read the state of a Distributor filter slot. Returns "on" or "off".
+  Example: `state = $get_filter("1234", "red")`
 * `$position(num)` Returns the position as string "'(x,y,z)" of the device with the given _num_.
 
 ## Example Scripts
