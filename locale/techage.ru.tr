@@ -1,5 +1,10 @@
 # textdomain: techage
 
+##[ .test/source.lua ]##
+Power Source=Источник энергии
+Axle Power Source=Источник механической энергии
+Ele Power Source=Источник электроэнергии
+
 ##[ basic_machines/autocrafter.lua ]##
 Autocrafter=Автокрафтер
 
@@ -17,6 +22,7 @@ TA4 Protected Chest=TA4 Защищенный сундук
 
 ##[ basic_machines/chest.lua ]##
 ##[ basis/submenu.lua ]##
+##[ icta_controller/formspec.lua ]##
 ##[ logic/button.lua ]##
 ##[ logic/command_converter.lua ]##
 ##[ logic/detector.lua ]##
@@ -24,6 +30,7 @@ TA4 Protected Chest=TA4 Защищенный сундук
 ##[ logic/mesecons_converter.lua ]##
 ##[ logic/repeater.lua ]##
 ##[ logic/sequencer2.lua ]##
+##[ lua_controller/controller.lua ]##
 ##[ move_controller/doorcontroller.lua ]##
 Save=Сохранить
 
@@ -96,6 +103,7 @@ Start level=Начальный высота
 Digging depth=Глубина копания
 Hole size=Глубина ямы
 inventory full=инвентарь заполнен
+Max. number of active quarries reached!=Достигнуто максимальное количество активных карьеров!
 
 ##[ basic_machines/quarry.lua ]##
 ##[ basic_machines/waterremover.lua ]##
@@ -111,11 +119,6 @@ Recipe=Рецепт
 
 ##[ basic_machines/recycler.lua ]##
 Recycler=Переработчик
-
-##[ basic_machines/source.lua ]##
-Power Source=Источник энергии
-Axle Power Source=Источник механической энергии
-Ele Power Source=Источник электроэнергии
 
 ##[ basic_machines/ta4_chest.lua ]##
 TA4 8x2000 Chest=TA4 8x2000 Сундук
@@ -187,7 +190,7 @@ No valid start position=Неправильное начальное местоп
 Error: Invalid path !!=Ошибка: неверный путь !!
 
 ##[ basis/fly_lib2.lua ]##
-Invalid node=
+Invalid node=Неверный блок
 
 ##[ basis/fuel_lib.lua ]##
 To add fuel punch@nthis block@nwith a fuel container=Что бы добавить топливо ударьте@nэтот блок@nконтейнером с топливом
@@ -215,6 +218,9 @@ To add liquids punch@nthe tank@nwith a liquid container=Чтобы добави�
 Liquid Tank=Резервур для жидкости
 Allow public access to the tank=Разрешить публичный доступ к резервуару
 
+##[ basis/pack_lib.lua ]##
+Use the cordless screwdriver to place it! (item must be in hotbar slot 1)=Используйте аккумуляторную отвёртку для установки! (предмет должен быть в слоте панели 1)
+
 ##[ basis/recipe_lib.lua ]##
 ##[ chemistry/ta4_reactor.lua ]##
 Catalyst=Катализатор
@@ -224,15 +230,20 @@ Note: You can't change any values while the block is running!=Примечани
 Refresh=Обновить
 
 ##[ basis/submenu.lua ]##
+##[ icta_controller/formspec.lua ]##
 ##[ logic/sequencer2.lua ]##
+##[ lua_controller/controller.lua ]##
 Cancel=Отменить
 
 ##[ basis/teleport.lua ]##
 Connection status=Статус соединения
-Block @1 connected to @2 at pos. @3=
+Block @1 connected to @2 at pos. @3=Блок @1 соединён с @2 на поз. @3
 server not connected=сервер не соединен
 Connected=Соединен
 Distance > @1 blocks=Расстояние > @1 блоков
+
+##[ basis/teleport.lua ]##
+##[ fusion_reactor/controller.lua ]##
 Ex-points missing (@1 < @2)=Очки опыта отсутствуют (@1 < @2)
 
 ##[ basis/tube_wall_entry.lua ]##
@@ -267,10 +278,10 @@ reactor defect=дефект реактора
 reactor defect or no power=дефект реактора или нет энергии
 catalyst missing=отсутствует катализатор
 wrong catalyst=неправильный катализатор
-output: Invalid recipe=
-silo=
-tank=
-output: A @1 is required for @2=
+output: Invalid recipe=выход: Неверный рецепт
+silo=бункер
+tank=резервуар
+output: A @1 is required for @2=выход: Для @2 требуется @1
 reactor has no power=у реактора нет энергии
 TA4 Doser=TA4 Дозатор
 
@@ -362,25 +373,26 @@ Display no: =Номер дисплея:
 TA4 Display XL=TA4 Дисплей XL
 
 ##[ displays/display2.lua ]##
-TA4 Display II=
-Select resolution of the display in characters x lines=
-Text color=
-Select color of the screen text (0..63)@nSee chat command '/ta_color64'=
-Background color=
-Select color of the display background (0..63)@nSee chat command '/ta_color64'=
-TA4 Display II XXL inside=
-TA4 Display II XXL outside=
+TA4 Display II=TA4 Дисплей II
+Select resolution of the display in characters x lines=Выберите разрешение дисплея в символах x строк
+Text color=Цвет текста
+Select color of the screen text (0..63)@nSee chat command '/ta_color64'=Выберите цвет текста экрана (0..63)@nСмотрите чат-команду '/ta_color64'
+# Filled empty translations
+Background color=Цвет фона
+Select color of the display background (0..63)@nSee chat command '/ta_color64'=Выберите цвет фона дисплея (0..63)@nСмотрите чат-команду '/ta_color64'
+TA4 Display II XXL inside=TA4 Дисплей II XXL внутренний
+TA4 Display II XXL outside=TA4 Дисплей II XXL внешний
 
 ##[ displays/display2.lua ]##
 ##[ displays/monitor.lua ]##
-Resolution=
+Resolution=Разрешение
 
 ##[ displays/monitor.lua ]##
-Select resolution of the monitor in characters x lines=
-Color=
-Select color of the screen text=
-TA3 CRT Monitor=
-TA3 CRT Monitor no:=
+Select resolution of the monitor in characters x lines=Выберите разрешение монитора в символах x строк
+Color=Цвет
+Select color of the screen text=Выберите цвет текста экрана
+TA3 CRT Monitor=TA3 CRT монитор
+TA3 CRT Monitor no:=TA3 CRT монитор №:
 
 ##[ energy_storage/generator.lua ]##
 TA4 Generator=TA4 Генератор
@@ -464,7 +476,7 @@ Blue pipe connection error@n(@1 found / @2 expected)=Ошибка соедине
 Green pipe connection error@n(@1 found / @2 expected)=Ошибка соединения зеленой трубы @n (@1 найдено из @2)
 Blue pipe coolant missing@n(@1 found / @2 expected)=Отсутствует охладитель синей трубы @n (@1 найдено из @2)
 Green pipe coolant missing@n(@1 found / @2 expected)=Отсутствует охладитель зеленой трубы @n (@1 найдено из @2)
-Cooling test failed=
+Cooling test failed=Тест охлаждения не пройден
 
 ##[ fusion_reactor/heatexchanger3.lua ]##
 TA5 Heat Exchanger 3=TA5 Теплообменник 3
@@ -482,10 +494,10 @@ TA5 Fusion Reactor Nucleus=TA5 Ядро термоядерного реакто�
 ##[ fusion_reactor/ta5_pump.lua ]##
 Operation=Операция
 Pump direction=Направление перекачки
-TA5 Pump=TA5 Насос
-blocked: destination full or not connected=
 Coolant=Хладагент
 Amount of isobutane in the cooling system=Количество изобутана в системе охлаждения
+TA5 Pump=TA5 Насос
+blocked: destination full or not connected=заблокировано: место назначения заполнено или не подключено
 
 ##[ fusion_reactor/ta5_pump.lua ]##
 ##[ liquids/pump.lua ]##
@@ -507,7 +519,6 @@ Electricity=Электричество
 
 ##[ hydrogen/electrolyzer.lua ]##
 ##[ hydrogen/nitrogen.lua ]##
-Storage full=Хранилище заполнено
 Turnoff point reached=Достигнута точка выключения
 Maximum power consumption [ku]=Максимальное потребление энергии [кВт]
 Maximum possible@ncurrent consumption=Максимально возможное@nпотребление тока
@@ -515,6 +526,11 @@ Current limitation=Текущие ограничения
 Configurable value@nfor the current limit=Настраиваемое значение@nдля текущего лимита
 Turnoff point=Точка выключения
 If the charge of the storage@nsystem falls below the configured value,@nthe block switches off=Если заряд в хранилище@nпадает ниже указанной точки то@nблок выключается
+
+##[ hydrogen/electrolyzer.lua ]##
+##[ hydrogen/nitrogen.lua ]##
+##[ ta5_nodes/ta5_digitizer.lua ]##
+Storage full=Хранилище заполнено
 
 ##[ hydrogen/fuelcell.lua ]##
 Fuel Cell=Топливный элемент
@@ -525,11 +541,79 @@ TA4 Fuel Cell=TA4 Топливный элемент
 TA4 Fuel Cell Stack=TA4 стопка топливных элементов
 
 ##[ hydrogen/nitrogen.lua ]##
-Nitrogen collector=
-TA4 Nitrogen collector=
+Nitrogen collector=Сборщик азота
+TA4 Nitrogen collector=TA4 Сборщик азота
 
 ##[ icta_controller/battery.lua ]##
 Battery=Батарея
+
+##[ icta_controller/formspec.lua ]##
+rules=правила
+ICTA Controller Help=Справка контроллера ICTA
+Control other nodes by means of rules like:=Управление блоками с помощью правил вида:
+IF <condition> THEN <action>=ЕСЛИ <условие> ТО <действие>
+These rules allow to execute actions based on conditions.=Эти правила позволяют выполнять действия на основе условий.
+Examples for conditions are:=Примеры условий:
+the Player Detector detects a player=Детектор игроков обнаружил игрока
+a button is pressed=нажата кнопка
+a machine is fault, blocked, standby,...=машина в состоянии ошибки, блокировки, ожидания,...
+Actions are:=Действия:
+switch on/off lamps and machines=включение/выключение ламп и машин
+send chat messages to the owner=отправка сообщений владельцу в чат
+output a text message to the display=вывод текстового сообщения на дисплей
+The controller executes all rules cyclically.=Контроллер выполняет все правила циклически.
+The cycle time for each rule is configurable=Время цикла для каждого правила настраивается
+sec=сек
+# Added by agent for ICTA/Lua controller help localization
+0 means, the rule will only be called, if=0 означает, что правило будет вызвано только в том случае, если
+the controller received a command from=контроллер получил команду от
+another blocks, such as buttons.=других блоков, таких как кнопки.
+Actions can be delayed. Therefore, the 'after' value can be set=Действия могут быть отложены. Поэтому можно задать значение 'after'
+Edit command examples:=Примеры команд редактирования:
+exchange rows 1 with row 8=обменять строки 1 и 8
+copy row 1 to 2=скопировать строку 1 в 2
+delete row 3=удалить строку 3
+The 'outp' tab is for debugging outputs via 'print'=Вкладка 'outp' предназначена для отладки через 'print'
+The 'notes' tab for your notes.=Вкладка 'notes' для ваших заметок.
+The controller needs battery power to work.=Для работы контроллера требуется батарея.
+The battery pack has to be placed near the controller=Батарея должна быть размещена рядом с контроллером
+node distance=расстояние в один блок
+The needed battery power is directly dependent=Необходимая мощность батареи напрямую зависит
+on the CPU time the controller consumes.=от времени процессора, потребляемого контроллером.
+The Manual in English:=Руководство на английском:
+No Battery?=Нет батареи?
+Cycle/s:=Цикл/с:
+IF  cond:=ЕСЛИ усл:
+THEN  action:=ТО действие:
+after/s:=через/с:
+GO=ВЫП
+Output:=Вывод:
+List=Список
+<space for your notes>=<место для заметок>
+
+##[ icta_controller/formspec.lua ]##
+##[ logic/logic_block.lua ]##
+##[ logic/lua_logic.lua ]##
+##[ lua_controller/controller.lua ]##
+Update=Обновить
+
+##[ icta_controller/formspec.lua ]##
+##[ logic/logic_block.lua ]##
+##[ lua_controller/controller.lua ]##
+Clear=Очистить
+
+##[ icta_controller/formspec.lua ]##
+##[ logic/sequencer2.lua ]##
+##[ lua_controller/controller.lua ]##
+Stop=Остановить
+Start=Начать
+
+##[ icta_controller/formspec.lua ]##
+##[ lua_controller/controller.lua ]##
+outp=вывод
+notes=заметки
+help=справка
+Notepad:=Блокнот:
 
 ##[ iron_age/charcoalpile.lua ]##
 Dirt with Ash=Грязь с пеплом
@@ -549,7 +633,7 @@ TA1 Bronze Hammer (smash stone to gravel)=TA1 Бронзовый молот (п�
 TA1 Steel Hammer (smash stone to gravel)=TA1 Стальной молот (переделывает камень в гравий)
 TA1 Mese Hammer (smash stone to gravel)=TA1 Молот месе (переделывает камень в гравий)
 TA1 Diamond Hammer (smash stone to gravel)=TA1 Алмазный молот (переделывает камень в гравий)
-TA1 Meridium Hammer (smash stone to gravel)=TA1 Меридиемувый молот (переделывает камень в гравий)
+TA1 Meridium Hammer (smash stone to gravel)=TA1 Меридиевый молот (переделывает камень в гравий)
 
 ##[ iron_age/lighter.lua ]##
 TA1 Lighter=TA1 Блок растопки
@@ -578,7 +662,7 @@ Meridium Sword=Меридиевый меч
 
 ##[ iron_age/recipes.lua ]##
 TA1 Iron Ingot=TA1 Железный слиток
-TA1 Iron Block=
+TA1 Iron Block=TA1 Железный блок
 [Bucket] Lava can only be placed below sea level!=[Ведро] Лава может быть расположена только ниже уровня моря!
 Flint and Iron=Огниво
 
@@ -596,7 +680,7 @@ Baborium Ingot=Бабориевый слиток
 
 ##[ items/barrel.lua ]##
 Water=Вода
-River Water=
+River Water=Речная вода
 Water Barrel=Бочка с водой
 River Water Barrel=Бочка речной воды
 empty=пустой
@@ -611,7 +695,7 @@ Basalt Cobble=Базальтовый булыжник
 Basalt Stone Brick=Базальтовый кирпич
 Basalt Stone Block=Блок базальтового камня
 Basalt Gravel=Базальтовый гравий
-Sieved Basalt Gravel=Просеянный базальтовый камень
+Sieved Basalt Gravel=Просеянный базальтовый гравий
 Basalt Glass=Базальтовое стекло
 Basalt Glass 2=Базальтовое стекло 2
 Basalt Glass Thin=Тонкое базальтовое стекло
@@ -650,7 +734,7 @@ Epoxide Resin Barrel=Бочка эпоксидной смолы
 Epoxide Resin Canister=Канистра эпоксидной смолы
 
 ##[ items/gunpowder.lua ]##
-Gun Powder=
+Gun Powder=Порох
 
 ##[ items/hydrogen.lua ]##
 TA4 Hydrogen=TA4 Водород
@@ -673,7 +757,7 @@ TA3 Bitumen=TA3 Битум
 TA3 Fuel Oil=TA3 Мазут
 TA3 Naphtha=TA3 Лигроин
 TA3 Gasoline=TA3 Бензин
-TA4 Isobutane=TA3 Изобутан
+TA4 Isobutane=TA4 Изобутан
 TA3 Propane=TA3 Пропан
 Propane Cylinder Small=Маленький баллон с пропаном
 Propane Cylinder Large=Большой баллон с пропаном
@@ -753,7 +837,7 @@ TA4 LED Street Lamp Pole=TA4 Столб для уличной светодиод
 TA4 LED Street Lamp Arm=TA4 Кронштейн для уличной светодиодной лампы
 
 ##[ liquids/ammonia.lua ]##
-TA4 Ammonia=
+TA4 Ammonia=TA4 Аммиак
 
 ##[ liquids/filler.lua ]##
 Liquid Filler=Заполнитель жидкостью
@@ -764,9 +848,9 @@ TA Pipe=TA Труба
 TA Junction Pipe=TA Соединительная труба
 
 ##[ liquids/nitrogen.lua ]##
-TA4 Nitrogen=
-Nitrogen Cylinder Small=
-Nitrogen Cylinder Large=
+TA4 Nitrogen=TA4 Азот
+Nitrogen Cylinder Small=Малый баллон с азотом
+Nitrogen Cylinder Large=Большой баллон с азотом
 
 ##[ liquids/pipe_wall_entry.lua ]##
 TA3 Pipe Wall Entry=TA3 Входная стена с трубой
@@ -924,7 +1008,7 @@ Counts down the number of items passed through@nand only triggers an 'on' comman
 Current countdown=Кол-во предметов которое должно пройти
 Current countdown value.=Кол-во прошедших предметов
 TA3 Item Detector=TA3 Детектор предметов
-TA4 Item Detector=TA3 Детектор предметов
+TA4 Item Detector=TA4 Детектор предметов
 
 ##[ logic/detector.lua ]##
 ##[ logic/logic_block.lua ]##
@@ -968,11 +1052,9 @@ Debug=Отладить
 Inputs=Вводы
 Outputs=Выводы
 Syntax=Синтаксис
-Clear=Очистить
 
 ##[ logic/logic_block.lua ]##
 ##[ logic/lua_logic.lua ]##
-Update=Обновить
 TA3 Logic Block=TA3 Логический блок
 
 ##[ logic/logic_block.lua ]##
@@ -1058,10 +1140,8 @@ If 'yes' a received OFF command won't stop the sequencer=Если 'yes', то п
 Reset on reload=Сброс при перезагрузке
 Restart the sequencer when the map block is reloaded=Перезапустить секвенсор при перезагрузке блока карты
 Delay on reload=Задержка при перезагрузке
-Delay in seconds for start of execution when map block is reloaded=
+Delay in seconds for start of execution when map block is reloaded=Задержка в секундах перед началом выполнения при перезагрузке блока карты
 Invalid command!=Неправильная команда
-Stop=Остановить
-Start=Начать
 Commands=Команды
 TA4 Sequencer=TA4 Секвенсор
 running=работает
@@ -1097,6 +1177,23 @@ TA4 Traffic Light=TA4 Светофор
 TA4 Traffic Light Pole=TA4 Столб светофора
 TA4 Traffic Light Connector=TA4 Соединитель светофора
 TA4 Traffic Light Arm=TA4 Кронштейн для светофора
+
+##[ lua_controller/controller.lua ]##
+TA4 Lua Controller=TA4 Lua Контроллер
+This controller is used to control and monitor TechAge machines.=Этот контроллер используется для управления и мониторинга машин TechAge.
+This controller can be programmed in Lua.=Этот контроллер можно программировать на Lua.
+See on GitHub for more help:=Смотрите на GitHub для получения дополнительной помощи:
+or download the PDF file from:=или скачайте PDF-файл:
+# Lua Controller & ICTA Controller — tab labels and UI texts
+init=init
+func=func
+loop=loop
+function init()=function init()
+end=end
+functions:=Функции:
+function loop(ticks, elapsed)=function loop(ticks, elapsed)
+Functions:=
+Help:=Справка:
 
 ##[ lua_controller/sensorchest.lua ]##
 Allow public chest access=Разрешить публичный доступ к сундуку
@@ -1178,15 +1275,15 @@ TA Rack and Pinion=TA Реечная передача
 TA4 Move Controller=TA4 Контроллер движения
 
 ##[ move_controller/movecontroller2.lua ]##
-Control,Inventory=
-Show start positions=
-Pos 1:=
-Test move=
-Node at pos=
-missing=
-TA4 Move Controller II=
-Distance too large!=
-Command syntax error!=
+Control,Inventory=Управление,Инвентарь
+Show start positions=Показать начальные позиции
+Pos 1:=Поз 1:
+Test move=Тестовое перемещение
+Node at pos=Блок на поз
+missing=отсутствует
+TA4 Move Controller II=TA4 Контроллер перемещения II
+Distance too large!=Слишком большое расстояние!
+Command syntax error!=Ошибка синтаксиса команды!
 
 ##[ move_controller/soundblock.lua ]##
 Play=играть
@@ -1199,7 +1296,7 @@ Turn right=Повернуть направо
 Click on all blocks that shall be turned=Нажмите на все блоки которые должны быть повернуты
 
 ##[ observer/observer.lua ]##
-TA3 Observation Window=
+TA3 Observation Window=TA3 Смотровое окно
 
 ##[ oil/distiller.lua ]##
 TA3 Distillation Tower Base=TA3 Основание дистилляционной колонны
@@ -1216,7 +1313,7 @@ Remove derrick=Удалить буровую установку
 Drill bits missing=Бурильные трубы отсутствуют
 Drill area is protected=Зона бурения защищена
 item output blocked=выход предмета заблокирован
-Cannot drill @1=
+Cannot drill @1=Не могу бурить @1
 Oil Drill Box=Коробка для бурения нефтяных скважин
 
 ##[ oil/explore.lua ]##
@@ -1418,6 +1515,22 @@ TA4 Laser Beam Receiver=TA4 Приемник лазерного луча
 ##[ ta4_power/transformer.lua ]##
 TA4 Isolation Transformer=TA4 Изолирующий трансформатор
 
+##[ ta5_nodes/ta5_digitizer.lua ]##
+TA5 Digitizer=TA5 Оцифровщик
+Control,Storage=Управление,Хранилище
+Configured@nItem=Настроенный@nпредмет
+Needs @1 ku power=Требуется @1 ku энергии
+pull=тянуть
+push=толкать
+no configured item=нет настроенного предмета
+No configured item=Нет настроенного предмета
+Invalid item type=Неверный тип предмета
+Item not storable (not stackable, has metadata, or is worn)=Предмет не может быть сохранён (не стакается, имеет метаданные или изношен)
+[Digitizer] Stop the Digitizer first!=[Оцифровщик] Сначала остановите оцифровщик!
+[Digitizer] Storage not empty! Empty the storage first.=[Оцифровщик] Хранилище не пусто! Сначала опустошите хранилище.
+TA5 Control Unit=TA5 Блок управления
+TA5 SSD=TA5 SSD
+
 ##[ teleport/teleport_pipe.lua ]##
 TA5 Teleport Block Liquids=TA5 Телепортатор жидкостей
 
@@ -1428,8 +1541,8 @@ Remote block error=Ошибка удаленного блока
 ##[ teleport/teleport_tube.lua ]##
 TA5 Teleport Block Items=TA5 Телепортатор предметов
 
-##[ tools/assembly_tool.lua ]##
-TechAge Assembly Tool=TechAge Инструмент для сборки
+##[ tools/cordless_screwdriver.lua ]##
+TechAge Cordless Screwdriver=TechAge Аккумуляторная отвёртка
 
 ##[ tools/end_wrench.lua ]##
 Biome=Биом
@@ -1466,7 +1579,14 @@ TA4 Wind Turbine Signal Lamp=TA4 Сигнальная лампа ветряно�
 
 ##### not used anymore #####
 
+TechAge Assembly Tool=TechAge Инструмент для сборки
 output: silo expected=Выход: требуется бункер
 output: tank expected=Выход: требуется резервуар
 waste: silo expected=отходы: требуется бункер
 waste: tank expected=отходы: требуется резервуар
+Block=Блок
+Cooling failed=Охлаждение не удалось
+Plasma ring shape error=Ошибка формы плазмового кольца
+Shell shape error@n(@1% found / 100% expected)=Ошибка формы оболочки@n(@1% найдено / 100% ожидается)
+TA3 Detector=ТА3 Детектор
+at pos.=на поз.

@@ -363,8 +363,18 @@ minetest.register_craft({
 -- Legacy API functions
 --
 function techage.add_to_manual(language, titles, texts, items, plans)
-	local content = {titles = titles, texts = texts, images = items or {}, plans = plans or {}}
-	doclib.add_to_manual("techage", language, content)
+	if language == "EN" then
+		-- Add English content as fallback to ALL languages
+		-- so that external mods (like signs_bot) that only register
+		-- English content are visible in all localized manuals.
+		for _, lang in ipairs({"DE", "EN", "FR", "pt-BR", "RU", "ES"}) do
+			local content = {titles = titles, texts = texts, images = items or {}, plans = plans or {}}
+			doclib.add_to_manual("techage", lang, content)
+		end
+	else
+		local content = {titles = titles, texts = texts, images = items or {}, plans = plans or {}}
+		doclib.add_to_manual("techage", language, content)
+	end
 end
 
 function techage.add_manual_items(table_with_items)

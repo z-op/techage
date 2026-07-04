@@ -1,5 +1,10 @@
 # textdomain: techage
 
+##[ .test/source.lua ]##
+Power Source=
+Axle Power Source=
+Ele Power Source=
+
 ##[ basic_machines/autocrafter.lua ]##
 Autocrafter=Crafteur Automatique
 
@@ -17,6 +22,7 @@ TA4 Protected Chest=TA4 Coffre protégé
 
 ##[ basic_machines/chest.lua ]##
 ##[ basis/submenu.lua ]##
+##[ icta_controller/formspec.lua ]##
 ##[ logic/button.lua ]##
 ##[ logic/command_converter.lua ]##
 ##[ logic/detector.lua ]##
@@ -24,6 +30,7 @@ TA4 Protected Chest=TA4 Coffre protégé
 ##[ logic/mesecons_converter.lua ]##
 ##[ logic/repeater.lua ]##
 ##[ logic/sequencer2.lua ]##
+##[ lua_controller/controller.lua ]##
 ##[ move_controller/doorcontroller.lua ]##
 Save=Sauvegarder
 
@@ -96,6 +103,7 @@ Start level=
 Digging depth=
 Hole size=
 inventory full=
+Max. number of active quarries reached!=
 
 ##[ basic_machines/quarry.lua ]##
 ##[ basic_machines/waterremover.lua ]##
@@ -111,11 +119,6 @@ Recipe=
 
 ##[ basic_machines/recycler.lua ]##
 Recycler=
-
-##[ basic_machines/source.lua ]##
-Power Source=
-Axle Power Source=
-Ele Power Source=
 
 ##[ basic_machines/ta4_chest.lua ]##
 TA4 8x2000 Chest=TA4 Coffre 8x2000
@@ -215,6 +218,9 @@ To add liquids punch@nthe tank@nwith a liquid container=
 Liquid Tank=
 Allow public access to the tank=
 
+##[ basis/pack_lib.lua ]##
+Use the cordless screwdriver to place it! (item must be in hotbar slot 1)=
+
 ##[ basis/recipe_lib.lua ]##
 ##[ chemistry/ta4_reactor.lua ]##
 Catalyst=
@@ -224,7 +230,9 @@ Note: You can't change any values while the block is running!=
 Refresh=
 
 ##[ basis/submenu.lua ]##
+##[ icta_controller/formspec.lua ]##
 ##[ logic/sequencer2.lua ]##
+##[ lua_controller/controller.lua ]##
 Cancel=
 
 ##[ basis/teleport.lua ]##
@@ -233,6 +241,9 @@ Block @1 connected to @2 at pos. @3=
 server not connected=
 Connected=
 Distance > @1 blocks=
+
+##[ basis/teleport.lua ]##
+##[ fusion_reactor/controller.lua ]##
 Ex-points missing (@1 < @2)=
 
 ##[ basis/tube_wall_entry.lua ]##
@@ -482,10 +493,10 @@ TA5 Fusion Reactor Nucleus=
 ##[ fusion_reactor/ta5_pump.lua ]##
 Operation=
 Pump direction=
-TA5 Pump=
-blocked: destination full or not connected=
 Coolant=Liquide de refroidissement
 Amount of isobutane in the cooling system=Quantité d'isobutane dans le circuit de refroidissement
+TA5 Pump=
+blocked: destination full or not connected=
 
 ##[ fusion_reactor/ta5_pump.lua ]##
 ##[ liquids/pump.lua ]##
@@ -507,7 +518,6 @@ Electricity=Électricité
 
 ##[ hydrogen/electrolyzer.lua ]##
 ##[ hydrogen/nitrogen.lua ]##
-Storage full=
 Turnoff point reached=
 Maximum power consumption [ku]=
 Maximum possible@ncurrent consumption=
@@ -515,6 +525,11 @@ Current limitation=
 Configurable value@nfor the current limit=
 Turnoff point=
 If the charge of the storage@nsystem falls below the configured value,@nthe block switches off=
+
+##[ hydrogen/electrolyzer.lua ]##
+##[ hydrogen/nitrogen.lua ]##
+##[ ta5_nodes/ta5_digitizer.lua ]##
+Storage full=
 
 ##[ hydrogen/fuelcell.lua ]##
 Fuel Cell=Cellules à combustible
@@ -530,6 +545,73 @@ TA4 Nitrogen collector=
 
 ##[ icta_controller/battery.lua ]##
 Battery=Batterie
+
+##[ icta_controller/formspec.lua ]##
+rules=
+ICTA Controller Help=
+Control other nodes by means of rules like:=
+IF <condition> THEN <action>=
+These rules allow to execute actions based on conditions.=
+Examples for conditions are:=
+the Player Detector detects a player=
+a button is pressed=
+a machine is fault, blocked, standby,...=
+Actions are:=
+switch on/off lamps and machines=
+send chat messages to the owner=
+output a text message to the display=
+The controller executes all rules cyclically.=
+The cycle time for each rule is configurable=
+sec=
+0 means, the rule will only be called, if=
+the controller received a command from=
+another blocks, such as buttons.=
+Actions can be delayed. Therefore, the 'after' value can be set=
+Edit command examples:=
+exchange rows 1 with row 8=
+copy row 1 to 2=
+delete row 3=
+The 'outp' tab is for debugging outputs via 'print'=
+The 'notes' tab for your notes.=
+The controller needs battery power to work.=
+The battery pack has to be placed near the controller=
+node distance=
+The needed battery power is directly dependent=
+on the CPU time the controller consumes.=
+The Manual in English:=
+No Battery?=
+Cycle/s:=
+IF  cond:=
+THEN  action:=
+after/s:=
+GO=
+Output:=
+List=
+<space for your notes>=
+
+##[ icta_controller/formspec.lua ]##
+##[ logic/logic_block.lua ]##
+##[ logic/lua_logic.lua ]##
+##[ lua_controller/controller.lua ]##
+Update=
+
+##[ icta_controller/formspec.lua ]##
+##[ logic/logic_block.lua ]##
+##[ lua_controller/controller.lua ]##
+Clear=
+
+##[ icta_controller/formspec.lua ]##
+##[ logic/sequencer2.lua ]##
+##[ lua_controller/controller.lua ]##
+Stop=
+Start=
+
+##[ icta_controller/formspec.lua ]##
+##[ lua_controller/controller.lua ]##
+outp=
+notes=
+help=
+Notepad:=
 
 ##[ iron_age/charcoalpile.lua ]##
 Dirt with Ash=Saleté avec cendre
@@ -968,11 +1050,9 @@ Debug=
 Inputs=
 Outputs=
 Syntax=
-Clear=
 
 ##[ logic/logic_block.lua ]##
 ##[ logic/lua_logic.lua ]##
-Update=
 TA3 Logic Block=
 
 ##[ logic/logic_block.lua ]##
@@ -1060,8 +1140,6 @@ Restart the sequencer when the map block is reloaded=
 Delay on reload=
 Delay in seconds for start of execution when map block is reloaded=
 Invalid command!=
-Stop=
-Start=
 Commands=
 TA4 Sequencer=
 running=
@@ -1097,6 +1175,23 @@ TA4 Traffic Light=
 TA4 Traffic Light Pole=
 TA4 Traffic Light Connector=
 TA4 Traffic Light Arm=
+
+##[ lua_controller/controller.lua ]##
+TA4 Lua Controller=
+This controller is used to control and monitor TechAge machines.=
+This controller can be programmed in Lua.=
+See on GitHub for more help:=
+or download the PDF file from:=
+# Lua Controller & ICTA Controller — tab labels and UI texts
+init=
+func=
+loop=
+function init()=
+end=
+functions:=
+function loop(ticks, elapsed)=
+Functions:=
+Help:=
 
 ##[ lua_controller/sensorchest.lua ]##
 Allow public chest access=
@@ -1418,6 +1513,22 @@ TA4 Laser Beam Receiver=
 ##[ ta4_power/transformer.lua ]##
 TA4 Isolation Transformer=
 
+##[ ta5_nodes/ta5_digitizer.lua ]##
+TA5 Digitizer=
+Control,Storage=
+Configured@nItem=
+Needs @1 ku power=
+pull=
+push=
+no configured item=
+No configured item=
+Invalid item type=
+Item not storable (not stackable, has metadata, or is worn)=
+[Digitizer] Stop the Digitizer first!=
+[Digitizer] Storage not empty! Empty the storage first.=
+TA5 Control Unit=
+TA5 SSD=
+
 ##[ teleport/teleport_pipe.lua ]##
 TA5 Teleport Block Liquids=
 
@@ -1428,8 +1539,8 @@ Remote block error=
 ##[ teleport/teleport_tube.lua ]##
 TA5 Teleport Block Items=
 
-##[ tools/assembly_tool.lua ]##
-TechAge Assembly Tool=
+##[ tools/cordless_screwdriver.lua ]##
+TechAge Cordless Screwdriver=
 
 ##[ tools/end_wrench.lua ]##
 Biome=
@@ -1487,3 +1598,5 @@ Use a trowel to remove the node.=Utilisez une truelle pour enlever le noeud.
 TA3 Valve closed=TA3 Valve fermée
 TA3 Valve open=TA3 Valve ouverte
 Here is not enough wind (A free air space of 41x41x21 m is necessary)!=Ici, il n'y a pas assez de vent (un espace libre de 41x41x21 m est nécessaire)!
+# Added by agent for ICTA/Lua controller help localization
+Block=

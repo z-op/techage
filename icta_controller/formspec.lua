@@ -16,53 +16,59 @@ techage.NUM_RULES = 8
 
 local SIZE = "size[13,8]"
 
-local sHELP = [[ICTA Controller Help
+local S = techage.S
 
-Control other nodes by means of rules like:
-    IF <condition> THEN <action>
+local TAB_RULES = S("rules")
+local TAB_OUTP = S("outp")
+local TAB_NOTES = S("notes")
+local TAB_HELP = S("help")
 
-These rules allow to execute actions based on conditions.
-Examples for conditions are:
- - the Player Detector detects a player
- - a button is pressed
- - a machine is fault, blocked, standby,...
+local function icta_help_text()
+	local t = {
+		S("ICTA Controller Help"),
+		"",
+		S("Control other nodes by means of rules like:"),
+		"    " .. S("IF <condition> THEN <action>"),
+		"",
+		S("These rules allow to execute actions based on conditions."),
+		S("Examples for conditions are:"),
+		" - " .. S("the Player Detector detects a player"),
+		" - " .. S("a button is pressed"),
+		" - " .. S("a machine is fault, blocked, standby,..."),
+		"",
+		S("Actions are:"),
+		" - " .. S("switch on/off lamps and machines"),
+		" - " .. S("send chat messages to the owner"),
+		" - " .. S("output a text message to the display"),
+		"",
+		S("The controller executes all rules cyclically."),
+		S("The cycle time for each rule is configurable") .. " (1..1000 " .. S("sec") .. ").",
+		S("0 means, the rule will only be called, if"),
+		S("the controller received a command from"),
+		S("another blocks, such as buttons."),
+		"",
+		S("Actions can be delayed. Therefore, the 'after' value can be set") .. " (0..1000 " .. S("sec") .. ").",
+		"",
+		S("Edit command examples:"),
+		" - 'x 1 8'  " .. S("exchange rows 1 with row 8"),
+		" - 'c 1 2'  " .. S("copy row 1 to 2"),
+		" - 'd 3'    " .. S("delete row 3"),
+		"",
+		S("The 'outp' tab is for debugging outputs via 'print'"),
+		S("The 'notes' tab for your notes."),
+		"",
+		S("The controller needs battery power to work."),
+		S("The battery pack has to be placed near the controller") .. " (1 " .. S("node distance") .. ").",
+		S("The needed battery power is directly dependent"),
+		S("on the CPU time the controller consumes."),
+		"",
+		S("The Manual in English:"),
+		"https://github.com/joe7575/techage/blob/master/manuals/ta4_icta_controller_EN.md",
+	}
+	return table.concat(t, "\n")
+end
 
-Actions are:
- - switch on/off lamps and machines
- - send chat messages to the owner
- - output a text message to the display
-
-The controller executes all rules cyclically.
-The cycle time for each rule is configurable
-(1..1000 sec).
-0 means, the rule will only be called, if
-the controller received a command from
-another blocks, such as buttons.
-
-Actions can be delayed. Therefore, the
-'after' value can be set (0..1000 sec).
-
-Edit command examples:
- - 'x 1 8'  exchange rows 1 with row 8
- - 'c 1 2'  copy row 1 to 2
- - 'd 3'    delete row 3
-
-The 'outp' tab is for debugging outputs via 'print'
-The 'notes' tab for your notes.
-
-The controller needs battery power to work.
-The battery pack has to be placed near the
-controller (1 node distance).
-The needed battery power is directly dependent
-on the CPU time the controller consumes.
-
- The Manual in German:
- https://github.com/joe7575/techage/blob/master/manuals/ta4_icta_controller_DE.md
-
- Or the same as PDF:
- https://github.com/joe7575/techage/blob/master/manuals/ta4_icta_controller_DE.pdf
-
-]]
+local sHELP = icta_help_text()
 
 -- to simplify the search for a pressed main form button (condition/action)
 local lButtonKeys = {}
@@ -73,22 +79,22 @@ for idx = 1,techage.NUM_RULES do
 end
 
 local function buttons(s)
-	return "button_exit[7.4,7.5;1.8,1;cancel;Cancel]"..
-	"button[9.3,7.5;1.8,1;save;Save]"..
-	"button[11.2,7.5;1.8,1;"..s.."]"
+ return "button_exit[7.4,7.5;1.8,1;cancel;"..S("Cancel").."]"..
+  "button[9.3,7.5;1.8,1;save;"..S("Save").."]"..
+  "button[11.2,7.5;1.8,1;"..s.."]"
 end
 
 function techage.formspecError(meta)
 	local running = meta:get_int("state") == techage.RUNNING
-	local cmnd = running and "stop;Stop" or "start;Start"
+	local cmnd = running and "stop;"..S("Stop") or "start;"..S("Start")
 	local init = meta:get_string("init")
 	init = minetest.formspec_escape(init)
 	return "size[4,3]"..
 	default.gui_bg..
 	default.gui_bg_img..
 	default.gui_slots..
-	"label[0,0;No Battery?]"..
-	"button[1,2;1.8,1;start;Start]"
+	"label[0,0;"..S("No Battery?").."]"..
+	"button[1,2;1.8,1;start;"..S("Start").."]"
 end
 
 local function button(data)
@@ -110,8 +116,8 @@ function techage.listing(fs_data)
 end
 
 local function formspec_rules(fs_data)
-	local tbl = {"field[0,0;0,0;_type_;;main]"..
-		"label[0.4,0;Cycle/s:]label[2.5,0;IF  cond:]label[7,0;THEN  action:]label[11.5,0;after/s:]"}
+ local tbl = {"field[0,0;0,0;_type_;;main]"..
+  "label[0.4,0;"..S("Cycle/s:").."]label[2.5,0;"..S("IF  cond:").."]label[7,0;"..S("THEN  action:").."]label[11.5,0;"..S("after/s:").."]"}
 
 	for idx = 1,techage.NUM_RULES do
 		local ypos = idx * 0.75 - 0.4
@@ -183,50 +189,50 @@ end
 
 function techage.formspecRules(meta, fs_data, output)
 	local running = meta:get_int("state") == techage.RUNNING
-	local cmnd = running and "stop;Stop" or "start;Start"
+	local cmnd = running and "stop;"..S("Stop") or "start;"..S("Start")
 	local init = meta:get_string("init")
 	init = minetest.formspec_escape(init)
 	return SIZE..
 	default.gui_bg..
 	default.gui_bg_img..
 	default.gui_slots..
-	"tabheader[0,0;tab;rules,outp,notes,help;1;;true]"..
+	"tabheader[0,0;tab;"..TAB_RULES..","..TAB_OUTP..","..TAB_NOTES..","..TAB_HELP..";1;;true]"..
 	formspec_rules(fs_data)..
 	"label[0.2,7.0;"..output.."]"..
 	"field[0.3,7.8;4,1;cmnd;;<cmnd>]"..
-	"button[4.0,7.5;1.5,1;go;GO]"..
+	"button[4.0,7.5;1.5,1;go;"..S("GO").."]"..
 	buttons(cmnd)
 end
 
 function techage.formspecOutput(meta)
 	local running = meta:get_int("state") == techage.RUNNING
-	local cmnd = running and "stop;Stop" or "start;Start"
+	local cmnd = running and "stop;"..S("Stop") or "start;"..S("Start")
 	local output = meta:get_string("output")
 	output = minetest.formspec_escape(output)
 	return SIZE..
 	default.gui_bg..
 	default.gui_bg_img..
 	default.gui_slots..
-	"tabheader[0,0;tab;rules,outp,notes,help;2;;true]"..
-	"textarea[0.3,0.2;13,8.3;output;Output:;"..output.."]"..
-	"button[5.5,7.5;1.8,1;list;List]"..
-	"button[7.4,7.5;1.8,1;clear;Clear]"..
-	"button[9.3,7.5;1.8,1;update;Update]"..
+	"tabheader[0,0;tab;"..TAB_RULES..","..TAB_OUTP..","..TAB_NOTES..","..TAB_HELP..";2;;true]"..
+	"textarea[0.3,0.2;13,8.3;output;"..S("Output:")..";"..output.."]"..
+	"button[5.5,7.5;1.8,1;list;"..S("List").."]"..
+	"button[7.4,7.5;1.8,1;clear;"..S("Clear").."]"..
+	"button[9.3,7.5;1.8,1;update;"..S("Update").."]"..
 	"button[11.2,7.5;1.8,1;"..cmnd.."]"
 end
 
 function techage.formspecNotes(meta)
 	local running = meta:get_int("state") == techage.RUNNING
-	local cmnd = running and "stop;Stop" or "start;Start"
+	local cmnd = running and "stop;"..S("Stop") or "start;"..S("Start")
 	local notes = meta:get_string("notes") or ""
-	if notes == "" then notes = "<space for your notes>" end
+	if notes == "" then notes = S("<space for your notes>") end
 	notes = minetest.formspec_escape(notes)
 	return SIZE..
 	default.gui_bg..
 	default.gui_bg_img..
 	default.gui_slots..
-	"tabheader[0,0;tab;rules,outp,notes,help;3;;true]"..
-	"textarea[0.3,0.2;13,8.3;notes;Notepad:;"..notes.."]"..
+	"tabheader[0,0;tab;"..TAB_RULES..","..TAB_OUTP..","..TAB_NOTES..","..TAB_HELP..";3;;true]"..
+	"textarea[0.3,0.2;13,8.3;notes;"..S("Notepad:")..";"..notes.."]"..
 	buttons(cmnd)
 end
 
@@ -235,7 +241,7 @@ function techage.formspecHelp(offs)
 	default.gui_bg..
 	default.gui_bg_img..
 	default.gui_slots..
-	"tabheader[0,0;tab;rules,outp,notes,help;4;;true]"..
+	"tabheader[0,0;tab;"..TAB_RULES..","..TAB_OUTP..","..TAB_NOTES..","..TAB_HELP..";4;;true]"..
 	"field[0,0;0,0;_type_;;help]"..
 	"label[0,"..(-offs/50)..";"..sHELP.."]"..
 	--"label[0.2,0;test]"..

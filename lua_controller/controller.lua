@@ -16,19 +16,23 @@
 local S = function(pos) if pos then return minetest.pos_to_string(pos) end end
 local M = minetest.get_meta
 
-local sHELP = [[TA4 Lua Controller
+local function lua_help_text()
+	local t = {
+		techage.S("TA4 Lua Controller"),
+		"",
+		" " .. techage.S("This controller is used to control and monitor TechAge machines."),
+		" " .. techage.S("This controller can be programmed in Lua."),
+		"",
+		" " .. techage.S("See on GitHub for more help:"),
+		" https://github.com/joe7575/techage/blob/master/manuals/ta4_lua_controller_EN.md",
+		"",
+		" " .. techage.S("or download the PDF file from:"),
+		" https://github.com/joe7575/techage/blob/master/manuals/ta4_lua_controller_EN.pdf",
+	}
+	return table.concat(t, "\n")
+end
 
- This controller is used to control and monitor
- TechAge machines.
- This controller can be programmed in Lua.
-
- See on GitHub for more help:
- https://github.com/joe7575/techage/blob/master/manuals/ta4_lua_controller_EN.md
-
- or download the PDF file from:
- https://github.com/joe7575/techage/blob/master/manuals/ta4_lua_controller_EN.pdf
-
-]]
+local sHELP = lua_help_text()
 
 techage.lua_ctlr = {}
 
@@ -157,104 +161,104 @@ techage.lua_ctlr.register_function("position", {
 })
 
 local function formspec1(meta)
-	local state = meta:get_int("state") == techage.RUNNING
-	local cmnd = state and "stop;Stop" or "start;Start"
-	local init = meta:get_string("init")
-	init = minetest.formspec_escape(init)
-	return "size[10,8]"..
-	default.gui_bg..
-	default.gui_bg_img..
-	default.gui_slots..
-	"style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
-	"tabheader[0,0;tab;init,func,loop,outp,notes,help;1;;true]"..
-	"textarea[0.3,0.2;10,8.3;init;function init();"..init.."]"..
-	"background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
-	"label[0,7.3;end]"..
-	"button_exit[4.4,7.5;1.8,1;cancel;Cancel]"..
-	"button[6.3,7.5;1.8,1;save;Save]"..
-	"button[8.2,7.5;1.8,1;"..cmnd.."]"
+ local state = meta:get_int("state") == techage.RUNNING
+ local cmnd = state and "stop;"..techage.S("Stop") or "start;"..techage.S("Start")
+ local init = meta:get_string("init")
+ init = minetest.formspec_escape(init)
+ return "size[10,8]"..
+ default.gui_bg..
+ default.gui_bg_img..
+ default.gui_slots..
+ "style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
+ "tabheader[0,0;tab;"..techage.S("init")..","..techage.S("func")..","..techage.S("loop")..","..techage.S("outp")..","..techage.S("notes")..","..techage.S("help")..";1;;true]"..
+ "textarea[0.3,0.2;10,8.3;init;"..techage.S("function init()")..";"..init.."]"..
+ "background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
+ "label[0,7.3;"..techage.S("end").."]"..
+ "button_exit[4.4,7.5;1.8,1;cancel;"..techage.S("Cancel").."]"..
+ "button[6.3,7.5;1.8,1;save;"..techage.S("Save").."]"..
+ "button[8.2,7.5;1.8,1;"..cmnd.."]"
 end
 
 local function formspec2(meta)
-	local state = meta:get_int("state") == techage.RUNNING
-	local cmnd = state and "stop;Stop" or "start;Start"
-	local func = meta:get_string("func")
-	func = minetest.formspec_escape(func)
-	return "size[10,8]"..
-	default.gui_bg..
-	default.gui_bg_img..
-	default.gui_slots..
-	"style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
-	"tabheader[0,0;tab;init,func,loop,outp,notes,help;2;;true]"..
-	"textarea[0.3,0.2;10,8.3;func;functions:;"..func.."]"..
-	"background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
-	"button_exit[4.4,7.5;1.8,1;cancel;Cancel]"..
-	"button[6.3,7.5;1.8,1;save;Save]"..
-	"button[8.2,7.5;1.8,1;"..cmnd.."]"
+ local state = meta:get_int("state") == techage.RUNNING
+ local cmnd = state and "stop;"..techage.S("Stop") or "start;"..techage.S("Start")
+ local func = meta:get_string("func")
+ func = minetest.formspec_escape(func)
+ return "size[10,8]"..
+ default.gui_bg..
+ default.gui_bg_img..
+ default.gui_slots..
+ "style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
+ "tabheader[0,0;tab;"..techage.S("init")..","..techage.S("func")..","..techage.S("loop")..","..techage.S("outp")..","..techage.S("notes")..","..techage.S("help")..";2;;true]"..
+ "textarea[0.3,0.2;10,8.3;func;"..techage.S("functions:")..";"..func.."]"..
+ "background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
+ "button_exit[4.4,7.5;1.8,1;cancel;"..techage.S("Cancel").."]"..
+ "button[6.3,7.5;1.8,1;save;"..techage.S("Save").."]"..
+ "button[8.2,7.5;1.8,1;"..cmnd.."]"
 end
 
 local function formspec3(meta)
-	local state = meta:get_int("state") == techage.RUNNING
-	local cmnd = state and "stop;Stop" or "start;Start"
-	local loop = meta:get_string("loop")
-	loop = minetest.formspec_escape(loop)
-	return "size[10,8]"..
-	default.gui_bg..
-	default.gui_bg_img..
-	default.gui_slots..
-	"style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
-	"tabheader[0,0;tab;init,func,loop,outp,notes,help;3;;true]"..
-	"textarea[0.3,0.2;10,8.3;loop;function loop(ticks, elapsed);"..loop.."]"..
-	"background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
-	"label[0,7.3;end]"..
-	"button_exit[4.4,7.5;1.8,1;cancel;Cancel]"..
-	"button[6.3,7.5;1.8,1;save;Save]"..
-	"button[8.2,7.5;1.8,1;"..cmnd.."]"
+ local state = meta:get_int("state") == techage.RUNNING
+ local cmnd = state and "stop;"..techage.S("Stop") or "start;"..techage.S("Start")
+ local loop = meta:get_string("loop")
+ loop = minetest.formspec_escape(loop)
+ return "size[10,8]"..
+ default.gui_bg..
+ default.gui_bg_img..
+ default.gui_slots..
+ "style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
+ "tabheader[0,0;tab;"..techage.S("init")..","..techage.S("func")..","..techage.S("loop")..","..techage.S("outp")..","..techage.S("notes")..","..techage.S("help")..";3;;true]"..
+ "textarea[0.3,0.2;10,8.3;loop;"..techage.S("function loop(ticks, elapsed)")..";"..loop.."]"..
+ "background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
+ "label[0,7.3;"..techage.S("end").."]"..
+ "button_exit[4.4,7.5;1.8,1;cancel;"..techage.S("Cancel").."]"..
+ "button[6.3,7.5;1.8,1;save;"..techage.S("Save").."]"..
+ "button[8.2,7.5;1.8,1;"..cmnd.."]"
 end
 
 local function formspec4(meta)
-	local state = meta:get_int("state") == techage.RUNNING
-	local cmnd = state and "stop;Stop" or "start;Start"
-	local output = meta:get_string("output")
-	output = minetest.formspec_escape(output)
-	output = output:gsub("\n", ",")
-	return "size[10,8]"..
-	default.gui_bg..
-	default.gui_bg_img..
-	default.gui_slots..
-	"tabheader[0,0;tab;init,func,loop,outp,notes,help;4;;true]"..
-	"table[0.2,0.2;9.5,7;output;"..output..";200]"..
-	"button[4.4,7.5;1.8,1;clear;Clear]"..
-	"button[6.3,7.5;1.8,1;update;Update]"..
-	"button[8.2,7.5;1.8,1;"..cmnd.."]"
+ local state = meta:get_int("state") == techage.RUNNING
+ local cmnd = state and "stop;"..techage.S("Stop") or "start;"..techage.S("Start")
+ local output = meta:get_string("output")
+ output = minetest.formspec_escape(output)
+ output = output:gsub("\n", ",")
+ return "size[10,8]"..
+ default.gui_bg..
+ default.gui_bg_img..
+ default.gui_slots..
+ "tabheader[0,0;tab;"..techage.S("init")..","..techage.S("func")..","..techage.S("loop")..","..techage.S("outp")..","..techage.S("notes")..","..techage.S("help")..";4;;true]"..
+ "table[0.2,0.2;9.5,7;output;"..output..";200]"..
+ "button[4.4,7.5;1.8,1;clear;"..techage.S("Clear").."]"..
+ "button[6.3,7.5;1.8,1;update;"..techage.S("Update").."]"..
+ "button[8.2,7.5;1.8,1;"..cmnd.."]"
 end
 
 local function formspec5(meta)
-	local notes = meta:get_string("notes")
-	notes = minetest.formspec_escape(notes)
-	return "size[10,8]"..
-	default.gui_bg..
-	default.gui_bg_img..
-	default.gui_slots..
-	"style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
-	"tabheader[0,0;tab;init,func,loop,outp,notes,help;5;;true]"..
-	"textarea[0.3,0.2;10,8.3;notes;Notepad:;"..notes.."]"..
-	"background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
-	"button_exit[6.3,7.5;1.8,1;cancel;Cancel]"..
-	"button[8.2,7.5;1.8,1;save;Save]"
+ local notes = meta:get_string("notes")
+ notes = minetest.formspec_escape(notes)
+ return "size[10,8]"..
+ default.gui_bg..
+ default.gui_bg_img..
+ default.gui_slots..
+ "style_type[textarea;font=mono;textcolor=#FFFFFF;border=false]"..
+ "tabheader[0,0;tab;"..techage.S("init")..","..techage.S("func")..","..techage.S("loop")..","..techage.S("outp")..","..techage.S("notes")..","..techage.S("help")..";5;;true]"..
+ "textarea[0.3,0.2;10,8.3;notes;"..techage.S("Notepad:")..";"..notes.."]"..
+ "background[0.1,0.3;9.8,7.0;techage_form_mask.png]"..
+ "button_exit[6.3,7.5;1.8,1;cancel;"..techage.S("Cancel").."]"..
+ "button[8.2,7.5;1.8,1;save;"..techage.S("Save").."]"
 end
 
 local function formspec6(items, pos, text)
-	text = minetest.formspec_escape(text)
-	return "size[10,8]"..
-	default.gui_bg..
-	default.gui_bg_img..
-	default.gui_slots..
-	"style_type[textarea;font=mono;textcolor=#FFFFFF]"..
-	"tabheader[0,0;tab;init,func,loop,outp,notes,help;6;;true]"..
-	"label[0,-0.2;Functions:]"..
-	"dropdown[0.3,0.2;10,8.3;functions;"..items..";"..pos.."]"..
-	"textarea[0.3,1.3;10,8;help;Help:;"..text.."]"
+ text = minetest.formspec_escape(text)
+ return "size[10,8]"..
+ default.gui_bg..
+ default.gui_bg_img..
+ default.gui_slots..
+ "style_type[textarea;font=mono;textcolor=#FFFFFF]"..
+ "tabheader[0,0;tab;"..techage.S("init")..","..techage.S("func")..","..techage.S("loop")..","..techage.S("outp")..","..techage.S("notes")..","..techage.S("help")..";6;;true]"..
+ "label[0,-0.2;"..techage.S("Functions:").."]"..
+ "dropdown[0.3,0.2;10,8.3;functions;"..items..";"..pos.."]"..
+ "textarea[0.3,1.3;10,8;help;"..techage.S("Help:")..";"..text.."]"
 end
 
 local function patch_error_string(err, line_offs)
