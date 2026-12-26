@@ -912,6 +912,21 @@ Example: `$send_cmnd(1234, "input", 1)`
 
 [ta4_recipeblock|image]
 
+### TA4 Recipe Adapter
+
+The recipe adapter is a compact block with its own animated layout. It is
+mounted on any side of a TA3 industrial furnace when its recipes are to be
+used externally. It detects the furnace on its back side (like the IOT sensor)
+and provides the furnace's recipes to external controllers
+(Beduino/NanoBasic/NanoC). It can also select the output product.
+
+Right-click the adapter to re-detect the machine.
+
+The recipe list is read via Beduino topics 156/158/193/194/195; topic 64
+selects a recipe.
+
+[ta4_recipe_adapter|image]
+
 ### TA4 Autocrafter
 
 The function corresponds to that of TA3.
@@ -1096,6 +1111,10 @@ that is not visible and not walkable but prevents the water from flowing back.
 
 The function corresponds to that of TA2, only different chips are produced here.
 The processing power is one chip every 6 s. The block requires 12 ku of electricity for this.
+
+The fab provides its recipes directly to external controllers (Beduino topics
+156/158/193/194/195 for reading, 64 for selecting). A recipe adapter is not
+required for this.
 
 [ta4_electronicfab|image]
 

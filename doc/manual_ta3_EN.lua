@@ -268,6 +268,9 @@ return {
     "The TA3 industrial furnace serves as a supplement to normal furnaces. This means that all goods can be produced with \"cooking\" recipes\\, even in an industrial furnace. But there are also special recipes that can only be made in an industrial furnace.\n"..
     "The industrial furnace has its own menu for recipe selection. Depending on the goods in the industrial furnace inventory on the left\\, the output product can be selected on the right.\n"..
     "\n"..
+    "For external controllers\\, the furnace supports the 'flush' command (Beduino\n"..
+    "topic 11) to move leftover input items to the output inventory.\n"..
+    "\n"..
     "The industrial furnace requires electricity (for the booster) and fuel oil / gasoline for the burner. The industrial furnace must be assembled as shown in the plan on the right.\n"..
     "\n"..
     "See also TA4 heater.\n"..
@@ -766,6 +769,8 @@ return {
     "\n",
     "With the programmer\\, block numbers can be collected from several blocks with a right click and written into a block like a button / switch with a left click.\n"..
     "If you click in the air\\, the internal memory is deleted.\n"..
+    "\n"..
+    "The collected numbers can also be written into a TA4 Book. Each action appends the numbers as a new line to the \"Numbers\" tab. The book also has a \"Notes\" tab for your own notes.\n"..
     "\n"..
     "\n"..
     "\n",

@@ -223,6 +223,8 @@ Le moteur électrique prend un maximum de 40 ku d'électricité et fournit de l'
 Le four industriel TA3 sert de complément aux fours normaux. Cela signifie que toutes les marchandises peuvent être produites avec des recettes de "cuisson", même dans un four industriel. Mais il existe également des recettes spéciales qui ne peuvent être réalisées que dans un four industriel.
 Le four industriel a son propre menu pour la sélection des recettes. Selon les marchandises dans l'inventaire du four industriel à gauche, le produit de sortie peut être sélectionné à droite.
 
+Pour les contrôleurs externes, le four prend en charge la commande `flush` (topic Beduino 11) pour déplacer les objets d'entrée restants vers l'inventaire de sortie.
+
 Le four industriel nécessite de l'électricité (pour le ventilateur) et du fioul / de l'essence pour le brûleur. Le four industriel doit être assemblé comme indiqué dans le plan à droite.
 
 Voir aussi TA4 chauffage.
@@ -800,6 +802,8 @@ Avec Maj + clic droit, un menu étendu peut être ouvert pour certains blocs. Se
 
 Avec le programmeur, les numéros de bloc peuvent être collectés avec un clic droit de plusieurs blocs et écrits dans un bloc comme un bouton/interrupteur avec un clic gauche.
 Si vous cliquez dans l'air, la mémoire interne est effacée.
+
+Les numéros collectés peuvent aussi être écrits dans un Livre TA4. Chaque action ajoute les numéros comme une nouvelle ligne dans l'onglet "Numbers". Le livre dispose aussi d'un onglet "Notes" pour vos propres notes.
 
 [ta3_programmer|image]
 

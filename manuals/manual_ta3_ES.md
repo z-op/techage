@@ -246,6 +246,8 @@ El motor eléctrico toma como máximo 40 ku de electricidad y proporciona en el 
 El horno industrial TA3 sirve como complemento a los hornos normales. Esto significa que todos los bienes pueden producirse con recetas de "cocción", incluso en un horno industrial. Pero también hay recetas especiales que solo pueden hacerse en un horno industrial.
 El horno industrial tiene su propio menú para la selección de recetas. Dependiendo de los bienes en el inventario del horno industrial a la izquierda, el producto de salida puede seleccionarse a la derecha.
 
+Para controladores externos, el horno admite el comando `flush` (topic Beduino 11) para mover los objetos de entrada sobrantes al inventario de salida.
+
 El horno industrial requiere electricidad (para el potenciador) y fuel-oil / gasolina para el quemador. El horno industrial debe ensamblarse como se muestra en el plano de la derecha.
 
 Ver también calentador TA4.
@@ -904,6 +906,8 @@ Con Shift + clic derecho se puede abrir un menú ampliado para algunos bloques. 
 
 Con el programador, los números de bloque pueden recopilarse de varios bloques con un clic derecho y escribirse en un bloque como un botón / interruptor con un clic izquierdo.
 Si haces clic en el aire, la memoria interna se borra.
+
+Los números recopilados también pueden escribirse en un Libro TA4. Cada acción añade los números como una nueva línea en la pestaña "Numbers". El libro también tiene una pestaña "Notes" para tus propias notas.
 
 [ta3_programmer|image]
 

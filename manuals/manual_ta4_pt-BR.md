@@ -820,7 +820,22 @@ Até 10 receitas podem ser salvas no bloco de receitas. Essas receitas podem ent
 
 Exemplo: `$send_cmnd(1234, "input", 1)`
 
-[ta4_recipeblock|image] 
+[ta4_recipeblock|image]
+
+### TA4 Adaptador de Receitas / Recipe Adapter
+
+O adaptador de receitas é um bloco compacto com sua própria textura animada.
+Ele é montado em qualquer lado de um forno industrial TA3 quando suas receitas
+devem ser usadas externamente. Ele detecta o forno no lado traseiro (como o
+sensor IOT) e fornece as receitas do forno para controladores externos
+(Beduino/NanoBasic/NanoC). Ele também pode selecionar o produto de saída.
+
+Clique com o botão direito no adaptador para detectar a máquina novamente.
+
+A lista de receitas é lida pelos topics Beduino 156/158/193/194/195; o topic
+64 seleciona uma receita.
+
+[ta4_recipe_adapter|image] 
 
 ### TA4 Autocrafter
 
@@ -991,6 +1006,10 @@ A profundidade máxima é de 80 metros. A pedreira requer 14 ku de eletricidade.
 
 A função corresponde à do TA2, apenas chips diferentes são produzidos aqui.
 A capacidade de processamento é de um chip a cada 6 s. O bloco requer 12 ku de eletricidade para isso.
+
+A fábrica fornece suas receitas diretamente aos controladores externos
+(topics Beduino 156/158/193/194/195 para leitura, 64 para seleção). Um
+adaptador de receitas não é necessário para isso.
 
 [ta4_electronicfab|image]
 

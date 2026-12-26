@@ -361,7 +361,7 @@ In addition to Lua standard function the Lua Controller provides the following f
 
 ### Techage Command Functions
 
-With the `$send_cmnd(num, ident, add_data)` function, you can send commands to and retrieve data from another block with the given number _num_.
+With the `$send_cmnd(num, ident, add_data)` function, you can send commands to and retrieve data from another block with the given number _num_. `ident` is normally a text command; a numeric `ident` uses the Beduino interface (see below).
 The possible commands can be classified in two groups: Commands for reading data and commands for triggering an action.
 Please note, that this is not a technical distinction, only a logical.
 
@@ -411,6 +411,27 @@ $print($send_cmnd("1234", "state"))  -- read the state of the block with the num
 | "get"         | state (1 = Initial state, 2 = Exchange state)                | TA3 Door Controller II: State of the specified inventory slot. The number is provided as `add_data` |
 
 
+**Numeric Beduino commands**
+
+The numeric Techage command interface (BEP 005) is also available. If the
+second argument of `$send_cmnd` is a number, the command is sent via the
+Beduino interface. For requests use `$req_data(num, cmnd, ...)`, which returns
+`status, value`:
+
+```Lua
+sts = $send_cmnd(44, 64, "2")   -- select recipe 2 on the electronic fab
+sts = $send_cmnd(34, 11)        -- flush the industrial furnace
+
+sts, n    = $req_data(44, 156)          -- number of fab recipes
+sts, name = $req_data(44, 193, "2")     -- output name of recipe 2
+sts, item = $req_data(44, 194, "2,1")   -- first input of recipe 2
+sts, idx  = $req_data(44, 195, "ramchip")
+sts, cnt  = $req_data(44, 162, 2, 1)    -- count of input slot 1
+```
+
+Topics >= 192 take a string payload; for table responses the first value is
+returned. The complete topic list is in BEP 005 and the NanoBasic manual.
+
 
 **Trigger an action**
 
@@ -452,6 +473,7 @@ $send_cmnd("1234", "on")  -- turn on the block with the number "1234"
 | "uturn" | nil | TA4 Turn Controller command to turn the block(s) 180 degrees |
 | "recipe" | `<item_name>,<item_name>,...` | Set the TA4 Autocrafter recipe. <br />Example for the torch recipe: `default:coal_lump,,,default:stick` <br />Hint: Empty fields may only be left out at the end of the item list! |
 | "recipe" | `<number>.<index>` | Set the TA4 Autocrafter recipe with a recipe from a TA4 Recipe Block.<br />`<number>` is the TA4 Recipe Block number<br />`<index>` is the number of the recipe in the TA4 Recipe Block |
+| "flush" | nil | Move all items from the input inventory to the output inventory (TA4 Autocrafter and TA3 Industrial Furnace). Returns `true` if the input inventory was emptied. |
 | "goto" | `<slot>` | Start command for the TA4 Sequencer. `<slot>` is the time slot like `[1]` where the execution starts. |
 | "stop" | nil | Stop command for the TA4 Sequencer. |
 | "gain" | volume | Set volume of the sound block (`volume` is a value between 0 and 1.0) |

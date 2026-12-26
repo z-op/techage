@@ -272,6 +272,24 @@ local function config_item(pos, payload)
 	inv:set_stack("main", 1, stack)
 end
 
+-- Returns true if the digitizer can be started (EX_POINTS check)
+-- Owner-based: 'src' in on_recv_message is a node number, not a player,
+-- so we check the digitizer's owner for the required experience points.
+local function expoints_check(pos)
+	if EX_POINTS == 0 then
+		return true
+	end
+	local owner = M(pos):get_string("owner")
+	if owner == "" then
+		return true
+	end
+	local player = minetest.get_player_by_name(owner)
+	if not player then
+		return true
+	end
+	return techage.get_expoints(player) >= EX_POINTS
+end
+
 local function stop_node(pos, nvm, state)
 end
 
@@ -352,6 +370,11 @@ local function digitize(pos, nvm, mem)
 	if idx then
 		local taken = techage.pull_items(pos, tube_dir, num_items, item_name)
 		if taken and taken:get_count() > 0 then
+			if taken:get_name() ~= item_name then
+				techage.push_items(pos, tube_dir, taken)
+				State:fault(pos, nvm, S("Wrong item returned: expected @1, got @2", item_name, taken:get_name()))
+				return false
+			end
 			if not is_valid_item(taken) then
 				techage.push_items(pos, tube_dir, taken)
 				State:fault(pos, nvm, S("Invalid item type"))
@@ -650,6 +673,9 @@ techage.register_node({"techage:ta5_digitizer_pas", "techage:ta5_digitizer_act"}
 		if topic == "pull" then
 			local nvm = techage.get_nvm(pos)
 			if not techage.is_running(nvm) and configured_item(pos) then
+				if not expoints_check(pos) then
+					return false
+				end
 				nvm.opmode = 1
 				State:start(pos, nvm)
 				return true
@@ -658,6 +684,9 @@ techage.register_node({"techage:ta5_digitizer_pas", "techage:ta5_digitizer_act"}
 		elseif topic == "push" then
 			local nvm = techage.get_nvm(pos)
 			if not techage.is_running(nvm) and configured_item(pos) then
+				if not expoints_check(pos) then
+					return false
+				end
 				nvm.opmode = 2
 				State:start(pos, nvm)
 				return true
@@ -730,7 +759,9 @@ techage.register_node({"techage:ta5_digitizer_pas", "techage:ta5_digitizer_act"}
 })
 
 power.register_nodes({"techage:ta5_digitizer_pas", "techage:ta5_digitizer_act"}, Cable, "con", {"B", "L", "F", "D", "U"})
-Tube:set_valid_sides({"techage:ta5_digitizer_pas", "techage:ta5_digitizer_act"}, {"R"})
+Tube:set_valid_sides("techage:ta5_digitizer_pas", {"R"})
+Tube:set_valid_sides("techage:ta5_digitizer_act", {"R"})
+Tube:add_secondary_node_names({"techage:ta5_digitizer_pas", "techage:ta5_digitizer_act"})
 
 techage.recipes.add("ta4_electronic_fab", {
 	output = "techage:ta5_controlunit 1",

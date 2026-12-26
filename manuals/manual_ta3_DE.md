@@ -247,6 +247,9 @@ Das Elektromotor nimmt primär max. 40 ku an Strom auf und gibt sekundär max. 3
 Der TA3 Industrieofen dient als Ergänzung zu normalen Ofen (furnace). Damit können alle Waren mit "Koch" Rezepten, auch im Industrieofen hergestellt werden. Es gibt aber auch spezielle Rezepte, die nur im Industrieofen hergestellt werden können.
 Der Industrieofen hat sein eigenes Menü zur Rezeptauswahl. Abhängig von den Waren im Industrieofen Inventar links kann rechts das Ausgangsprodukt gewählt werden.
 
+Für externe Steuerungen kann der Ofen mit dem Kommando `flush`
+(Beduino-Topic 11) restliche Eingangsitems in das Ausgangsinventar verschieben.
+
 Der Industrieofen benötigt Strom (für das Gebläse) sowie Schweröl/Benzin für den Brenner. Der Industrieofen muss wie im Plan rechts abgebildet, zusammen gebaut werden.
 
 Siehe auch TA4 Ofenheizung.
@@ -915,6 +918,8 @@ Mit Shift+Rechtsklick kann bei einigen Blöcken ein erweitertes Menü geöffnet 
 
 Mit dem Programmer können Blocknummern mit einem Rechtsklick von mehreren Blöcken eingesammelt und mit einem Linksklick in einen Block wie Taster/Schalter geschrieben werden.
 Wird in die Luft geklickt, wird der interne Speicher gelöscht.
+
+Die eingesammelten Nummern können auch in ein TA4-Buch geschrieben werden. Jeder Vorgang hängt die Nummern als neue Zeile im Tab "Numbers" an. Das Buch besitzt zusätzlich einen Tab "Notes" für eigene Notizen.
 
 [ta3_programmer|image]
 

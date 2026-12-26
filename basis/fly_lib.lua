@@ -165,6 +165,7 @@ function flylib.distance(v)
 end
 
 function flylib.to_vector(s, max_dist)
+	if type(s) ~= "string" then return end
 	local x,y,z = unpack(string.split(s, ","))
 	x = tonumber(x) or 0
 	y = tonumber(y) or 0
@@ -177,6 +178,7 @@ function flylib.to_vector(s, max_dist)
 end
 
 function flylib.to_path(s, max_dist)
+	if type(s) ~= "string" then return end
 	local tPath
 	local dist = 0
 
@@ -342,9 +344,10 @@ local function attach_single_object(parent, obj, distance)
 		obj:set_attach(parent, "", distance, vector.multiply(rot, 180 / math.pi))
 		if obj:is_player() then
 			obj:set_properties({visual_size = {x=2.9, y=2.9}})
-			if lock_player(obj) then
-				table.insert(self.players, {name = obj:get_player_name(), offs = offs, visual_size = visual_size})
-			end
+			-- The player must always be tracked so that the visual size is
+			-- restored on detach, even if the physics lock is held by another mod.
+			lock_player(obj)
+			table.insert(self.players, {name = obj:get_player_name(), offs = offs, visual_size = visual_size})
 		else
 			obj:set_properties({visual_size = {x=2.9, y=2.9}})
 			table.insert(self.entities, {objID = get_object_id(obj), offs = offs, visual_size = visual_size})
@@ -1028,7 +1031,9 @@ function flylib.remove_node(pos)
 end
 
 minetest.register_on_joinplayer(function(player)
-	unlock_player(player)
+	if unlock_player(player) then
+		player:set_properties({visual_size = {x=1, y=1}})
+	end
 end)
 
 minetest.register_on_leaveplayer(function(player)
