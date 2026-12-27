@@ -27,7 +27,7 @@ local Positions = {
 }
 
 minetest.register_node("techage:lightblock", {
-	description = "Techage Light Block",
+	description = S("Techage Light Block"),
 	drawtype = "airlike",
 	paramtype = "light",
 	light_source = minetest.LIGHT_MAX,

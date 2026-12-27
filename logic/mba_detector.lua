@@ -19,7 +19,7 @@ local S = techage.S
 local logic = techage.logic
 
 minetest.register_node("techage:ta4_mbadetector", {
-	description = "TA4 Mapblock Active Detector",
+	description = S("TA4 Mapblock Active Detector"),
 	inventory_image = 'techage_smartline_mba_detector_inv.png',
 	tiles = {
 		-- up, down, right, left, back, front

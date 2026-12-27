@@ -13,6 +13,8 @@
 ]]--
 
 
+local S = techage.S
+
 --[[
 
 Node states:
@@ -546,7 +548,7 @@ function NodeStates:on_node_load(pos)
 end
 
 minetest.register_node("techage:defect_dummy", {
-	description = "Corrupted Node (to be replaced)",
+	description = techage.S("Corrupted Node (to be replaced)"),
 	tiles = {
 		"techage_filling_ta2.png^techage_frame_ta2.png",
 		"techage_filling_ta2.png^techage_frame_ta2.png",

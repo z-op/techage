@@ -13,6 +13,7 @@
 ]]--
 
 
+local S = techage.S
 local HEIGHT = 7
 
 local function remove_flame(pos)
@@ -116,7 +117,7 @@ local function stop_flarestack(pos, handle)
 end
 
 minetest.register_node("techage:gasflare", {
-	description = "gas flare",
+	description = techage.S("Gas Flare"),
 	tiles = {
 		"techage_gasflare.png",
 		"techage_gasflare.png",

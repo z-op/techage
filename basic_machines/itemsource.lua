@@ -45,7 +45,7 @@ local function allow_metadata_inventory_take(pos, listname, index, stack, player
 end
 
 minetest.register_node("techage:itemsource", {
-	description = "Techage Item Source",
+	description = techage.S("Techage Item Source"),
 	tiles = {
 		-- up, down, right, left, back, front
 		"techage_filling_ta3.png^techage_frame_ta3_top.png^techage_appl_arrow.png",

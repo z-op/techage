@@ -13,6 +13,8 @@
 ]]--
 
 
+local S = techage.S
+
 local function is_signal_tower(name)
 	return name == "techage:ta4_signaltower" or
 		name == "techage:ta4_signaltower_green" or
@@ -44,7 +46,7 @@ local function switch_off(pos, node)
 end
 
 minetest.register_node("techage:ta4_signaltower", {
-	description = "TA4 Signal Tower",
+	description = techage.S("TA4 Signal Tower"),
 	tiles = {
 		'techage_signaltower_top.png',
 		'techage_signaltower_top.png',
@@ -88,7 +90,7 @@ minetest.register_node("techage:ta4_signaltower", {
 
 for _,color in ipairs({"green", "amber", "red"}) do
 	minetest.register_node("techage:ta4_signaltower_"..color, {
-		description = "TA4 Signal Tower",
+		description = techage.S("TA4 Signal Tower"),
 		tiles = {
 			'techage_signaltower_top.png',
 			'techage_signaltower_top.png',

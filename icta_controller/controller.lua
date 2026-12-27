@@ -348,7 +348,7 @@ local function on_receive_fields(pos, formname, fields, player)
 end
 
 minetest.register_node("techage:ta4_icta_controller", {
-	description = "TA4 ICTA Controller",
+	description = S("TA4 ICTA Controller"),
 	inventory_image = "techage_ta4_controller_inventory.png",
 	wield_image = "techage_ta4_controller_inventory.png",
 	stack_max = 1,

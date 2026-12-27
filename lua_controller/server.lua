@@ -29,7 +29,7 @@ local function formspec(nvm)
 end
 
 minetest.register_node("techage:ta4_server", {
-	description = "TA4 Lua Server",
+	description = techage.S("TA4 Lua Server"),
 	tiles = {
 		-- up, down, right, left, back, front
 		"techage_server_top.png",
@@ -121,7 +121,7 @@ minetest.register_craft({
 })
 
 minetest.register_node("techage:ta4_server2", {
-	description = "TA4 Lua Rack Server",
+	description = techage.S("TA4 Lua Rack Server"),
 	tiles = {
 		-- up, down, right, left, back, front
 		"techage_server2_top.png",

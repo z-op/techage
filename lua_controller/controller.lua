@@ -450,7 +450,7 @@ local function on_receive_fields(pos, formname, fields, player)
 end
 
 minetest.register_node("techage:ta4_lua_controller", {
-	description = "TA4 Lua Controller",
+	description = techage.S("TA4 Lua Controller"),
 	inventory_image = "techage_lua_controller_inventory.png",
 	wield_image = "techage_lua_controller_inventory.png",
 	stack_max = 1,

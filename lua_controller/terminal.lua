@@ -124,7 +124,7 @@ local function command(pos, cmnd, player)
 end
 
 minetest.register_node("techage:ta4_terminal", {
-	description = "TA4 Lua Controller Terminal",
+	description = techage.S("TA4 Lua Controller Terminal"),
 	tiles = {
 		-- up, down, right, left, back, front
 		'techage_terminal1_top.png',

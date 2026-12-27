@@ -291,7 +291,7 @@ minetest.register_entity("techage:ta1_watermill_entity", {
 })
 
 minetest.register_node("techage:water_stop", {
-	description = "Water Stop",
+	description = S("Water Stop"),
 	drawtype = "glasslike_framed_optional",
 	tiles = {"blank.png"},
 	inventory_image = 'techage_invisible_inv.png',

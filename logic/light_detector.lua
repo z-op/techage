@@ -126,7 +126,7 @@ minetest.register_node("techage:ta3_lightdetector_off", {
 })
 
 minetest.register_node("techage:ta3_lightdetector_on", {
-	description = "TA3 Light Detector (On)",
+	description = S("TA3 Light Detector (On)"),
 	tiles = {
 		-- up, down, right, left, back, front
 		"techage_filling_ta3.png^techage_frame_ta3_top.png^techage_appl_lightdetector_on.png",

@@ -178,7 +178,7 @@ minetest.register_node("techage:ta3_playerdetector_off", {
 })
 
 minetest.register_node("techage:ta3_playerdetector_on", {
-	description = "TA3 Player Detector",
+	description = S("TA3 Player Detector"),
 	tiles = {
 		-- up, down, right, left, back, front
 		"techage_filling_ta3.png^techage_frame_ta3_top.png",
@@ -272,7 +272,7 @@ minetest.register_node("techage:ta4_playerdetector_off", {
 })
 
 minetest.register_node("techage:ta4_playerdetector_on", {
-	description = "TA4 Player Detector",
+	description = S("TA4 Player Detector"),
 	inventory_image = 'techage_smartline_detector_inv.png',
 	tiles = {
 		-- up, down, right, left, back, front

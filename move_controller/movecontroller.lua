@@ -318,7 +318,7 @@ minetest.register_node("techage:rack_and_pinion", {
 })
 
 minetest.register_node("techage:moveblock", {
-	description = "Techage Invisible Move Block",
+	description = S("Techage Invisible Move Block"),
 	drawtype = "glasslike_framed_optional",
 	inventory_image = 'techage_inv_invisible.png',
 	tiles = {"blank.png"},
