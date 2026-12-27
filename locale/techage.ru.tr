@@ -51,7 +51,7 @@ Area from=Зона с
 Area to=Зона по
 List of your Forceload Blocks:=Список ваших блоков загрузки:
 loaded=загружено
-Punch the block to make the area visible.=Ударьте блок, что бы сделать зону видимой.
+Punch the block to make the area visible.=Ударьте блок, чтобы сделать зону видимой.
 Area already loaded or max. number of Forceload Blocks reached!=Зона уже загружена или достигнуто максимальное количество блоков загрузки!
 Techage Forceload Block=Techage Блок принудительной загрузки карты
 Techage Forceload Tile=Techage Плитка принудительной загрузки карты
@@ -97,7 +97,7 @@ Start level=Начальный высота
 Digging depth=Глубина копания
 Hole size=Глубина ямы
 inventory full=инвентарь заполнен
-Max. number of active quarries reached!=
+Max. number of active quarries reached!=Достигнуто максимальное количество активных карьеров!
 
 ##[ basic_machines/quarry.lua ]##
 ##[ basic_machines/waterremover.lua ]##
@@ -105,7 +105,7 @@ area is protected=зона защищена
 finished=готово
 
 ##[ basic_machines/recipe_adapter.lua ]##
-TA4 Recipe Adapter=
+TA4 Recipe Adapter=TA4 Адаптер рецептов
 
 ##[ basic_machines/recipeblock.lua ]##
 TA4 Recipe Block=TA4 Блок рецепта
@@ -131,7 +131,7 @@ Empty the slots always @nfrom right to left=Опустошайте слоты@n�
 keep assignment=сохранить расположение
 
 ##[ basic_machines/ta4_injector.lua ]##
-Switch to pull mode @nto pull items out of inventory slots @naccording the injector configuration=Переключитесь в режим извлечения,@nчто бы извлекать предметы из инвентаря в@nсоответствии настройками инжектора
+Switch to pull mode @nto pull items out of inventory slots @naccording the injector configuration=Переключитесь в режим извлечения,@nчтобы извлекать предметы из инвентаря в@nсоответствии настройками инжектора
 Injector=Инжектор
 Configure up to 8 items @nto be pushed by the injector=Выберите 8 предметов которые должен толкать инжектор
 pull mode=режим извлечения
@@ -156,7 +156,7 @@ tank full=резервуар полный
 
 ##[ basis/boiler_lib.lua ]##
 Water Boiler=Котел
-To add water punch@nthe boiler@nwith a water bucket=Что бы добавить воду ударьте @nводонагреватель@n ведром воды
+To add water punch@nthe boiler@nwith a water bucket=Чтобы добавить воду ударьте @nводонагреватель@n ведром воды
 
 ##[ basis/boiler_lib.lua ]##
 ##[ fusion_reactor/heatexchanger2.lua ]##
@@ -190,7 +190,7 @@ Error: Invalid path !!=Ошибка: неверный путь !!
 Invalid node=Неверная нода
 
 ##[ basis/fuel_lib.lua ]##
-To add fuel punch@nthis block@nwith a fuel container=Что бы добавить топливо ударьте@nэтот блок@nконтейнером с топливом
+To add fuel punch@nthis block@nwith a fuel container=Чтобы добавить топливо ударьте@nэтот блок@nконтейнером с топливом
 Fuel Menu=Меню топлива
 
 ##[ basis/hyperloop.lua ]##
@@ -216,7 +216,7 @@ Liquid Tank=Резервуар для жидкости
 Allow public access to the tank=Разрешить публичный доступ к резервуару
 
 ##[ basis/pack_lib.lua ]##
-Use the cordless screwdriver to place it! (item must be in hotbar slot 1)=
+Use the cordless screwdriver to place it! (item must be in hotbar slot 1)=Используйте беспроводную отвёртку для установки! (предмет должен находиться в первом слоте хотбара)
 
 ##[ basis/recipe_lib.lua ]##
 ##[ chemistry/ta4_reactor.lua ]##
@@ -232,7 +232,7 @@ Cancel=Отменить
 
 ##[ basis/teleport.lua ]##
 Connection status=Статус соединения
-Block @1 connected to @2 at pos. @3=
+Block @1 connected to @2 at pos. @3=Блок @1 подключён к @2 на позиции @3
 server not connected=сервер не соединен
 Connected=Соединен
 Distance > @1 blocks=Расстояние > @1 блоков
@@ -274,10 +274,10 @@ reactor defect=дефект реактора
 reactor defect or no power=дефект реактора или нет энергии
 catalyst missing=отсутствует катализатор
 wrong catalyst=неправильный катализатор
-output: Invalid recipe=
+output: Invalid recipe=выход: неверный рецепт
 silo=бункер
 tank=резервуар
-output: A @1 is required for @2=
+output: A @1 is required for @2=выход: для @2 требуется @1
 reactor has no power=у реактора нет энергии
 TA4 Doser=TA4 Дозатор
 
@@ -370,11 +370,11 @@ TA4 Display XL=TA4 Дисплей XL
 
 ##[ displays/display2.lua ]##
 TA4 Display II=TA4 Дисплей II
-Select resolution of the display in characters x lines=
+Select resolution of the display in characters x lines=Выбрать разрешение дисплея в символах на строку
 Text color=Цвет текста
-Select color of the screen text (0..63)@nSee chat command '/ta_color64'=
+Select color of the screen text (0..63)@nSee chat command '/ta_color64'=Выбрать цвет текста на экране (0..63)@nСмотрите команду чата '/ta_color64'
 Background color=Цвет фона
-Select color of the display background (0..63)@nSee chat command '/ta_color64'=
+Select color of the display background (0..63)@nSee chat command '/ta_color64'=Выбрать цвет фона дисплея (0..63)@nСмотрите команду чата '/ta_color64'
 TA4 Display II XXL inside=TA4 Дисплей II XXL внутренний
 TA4 Display II XXL outside=TA4 Дисплей II XXL внешний
 
@@ -386,8 +386,8 @@ Resolution=Разрешение
 Select resolution of the monitor in characters x lines=Выбрать разрешение монитора в символах на линию
 Color=Цвет
 Select color of the screen text=Выбрать цвет текста на экране
-TA3 CRT Monitor=ТА3 ЭЛТ монитор
-TA3 CRT Monitor no:=ТА3 ЭЛТ монитор номер:
+TA3 CRT Monitor=TA3 ЭЛТ монитор
+TA3 CRT Monitor no:=TA3 ЭЛТ монитор номер:
 
 ##[ energy_storage/generator.lua ]##
 TA4 Generator=TA4 Генератор
@@ -471,7 +471,7 @@ Blue pipe connection error@n(@1 found / @2 expected)=Ошибка соедине
 Green pipe connection error@n(@1 found / @2 expected)=Ошибка соединения зеленой трубы @n (@1 найдено из @2)
 Blue pipe coolant missing@n(@1 found / @2 expected)=Отсутствует охладитель синей трубы @n (@1 найдено из @2)
 Green pipe coolant missing@n(@1 found / @2 expected)=Отсутствует охладитель зеленой трубы @n (@1 найдено из @2)
-Cooling test failed=
+Cooling test failed=Тест охлаждения не пройден
 
 ##[ fusion_reactor/heatexchanger3.lua ]##
 TA5 Heat Exchanger 3=TA5 Теплообменник 3
@@ -492,7 +492,7 @@ Pump direction=Направление перекачки
 Coolant=Хладагент
 Amount of isobutane in the cooling system=Количество изобутана в системе охлаждения
 TA5 Pump=TA5 Насос
-blocked: destination full or not connected=
+blocked: destination full or not connected=заблокировано: приёмник заполнен или не подключён
 
 ##[ fusion_reactor/ta5_pump.lua ]##
 ##[ liquids/pump.lua ]##
@@ -536,8 +536,8 @@ TA4 Fuel Cell=TA4 Топливный элемент
 TA4 Fuel Cell Stack=TA4 стопка топливных элементов
 
 ##[ hydrogen/nitrogen.lua ]##
-Nitrogen collector=
-TA4 Nitrogen collector=
+Nitrogen collector=Собиратель азота
+TA4 Nitrogen collector=TA4 Собиратель азота
 
 ##[ icta_controller/battery.lua ]##
 Battery=Батарея
@@ -560,7 +560,7 @@ TA1 Bronze Hammer (smash stone to gravel)=TA1 Бронзовый молот (п�
 TA1 Steel Hammer (smash stone to gravel)=TA1 Стальной молот (переделывает камень в гравий)
 TA1 Mese Hammer (smash stone to gravel)=TA1 Молот месе (переделывает камень в гравий)
 TA1 Diamond Hammer (smash stone to gravel)=TA1 Алмазный молот (переделывает камень в гравий)
-TA1 Meridium Hammer (smash stone to gravel)=TA1 Меридиемувый молот (переделывает камень в гравий)
+TA1 Meridium Hammer (smash stone to gravel)=TA1 Меридиевый молот (переделывает камень в гравий)
 
 ##[ iron_age/lighter.lua ]##
 TA1 Lighter=TA1 Блок растопки
@@ -589,7 +589,7 @@ Meridium Sword=Меридиевый меч
 
 ##[ iron_age/recipes.lua ]##
 TA1 Iron Ingot=TA1 Железный слиток
-TA1 Iron Block=
+TA1 Iron Block=TA1 Железный блок
 [Bucket] Lava can only be placed below sea level!=[Ведро] Лава может быть расположена только ниже уровня моря!
 Flint and Iron=Огниво
 
@@ -607,7 +607,7 @@ Baborium Ingot=Бабориевый слиток
 
 ##[ items/barrel.lua ]##
 Water=Вода
-River Water=
+River Water=Речная вода
 Water Barrel=Бочка с водой
 River Water Barrel=Бочка речной воды
 empty=пустой
@@ -661,7 +661,7 @@ Epoxide Resin Barrel=Бочка эпоксидной смолы
 Epoxide Resin Canister=Канистра эпоксидной смолы
 
 ##[ items/gunpowder.lua ]##
-Gun Powder=
+Gun Powder=Порох
 
 ##[ items/hydrogen.lua ]##
 TA4 Hydrogen=TA4 Водород
@@ -684,7 +684,7 @@ TA3 Bitumen=TA3 Битум
 TA3 Fuel Oil=TA3 Мазут
 TA3 Naphtha=TA3 Лигроин
 TA3 Gasoline=TA3 Бензин
-TA4 Isobutane=TA3 Изобутан
+TA4 Isobutane=TA4 Изобутан
 TA3 Propane=TA3 Пропан
 Propane Cylinder Small=Маленький баллон с пропаном
 Propane Cylinder Large=Большой баллон с пропаном
@@ -764,9 +764,9 @@ TA4 LED Street Lamp Pole=TA4 Столб для уличной светодиод
 TA4 LED Street Lamp Arm=TA4 Кронштейн для уличной светодиодной лампы
 
 ##[ liquids/ammonia.lua ]##
-TA4 Ammonia=
-Ammonia Cylinder Small=
-Ammonia Cylinder Large=
+TA4 Ammonia=TA4 Аммиак
+Ammonia Cylinder Small=Маленький баллон с аммиаком
+Ammonia Cylinder Large=Большой баллон с аммиаком
 
 ##[ liquids/filler.lua ]##
 Liquid Filler=Заполнитель жидкостью
@@ -777,9 +777,9 @@ TA Pipe=TA Труба
 TA Junction Pipe=TA Соединительная труба
 
 ##[ liquids/nitrogen.lua ]##
-TA4 Nitrogen=
-Nitrogen Cylinder Small=
-Nitrogen Cylinder Large=
+TA4 Nitrogen=TA4 Азот
+Nitrogen Cylinder Small=Маленький баллон с азотом
+Nitrogen Cylinder Large=Большой баллон с азотом
 
 ##[ liquids/pipe_wall_entry.lua ]##
 TA3 Pipe Wall Entry=TA3 Входная стена с трубой
@@ -929,7 +929,7 @@ Send an event if state is equal or larger than=Отправить событие
 TA4 State Collector=TA4 Сборщик состояний
 
 ##[ logic/command_converter.lua ]##
-TA3 Command Converter=TA3 преобразователь комманд
+TA3 Command Converter=TA3 преобразователь команд
 Receive=Получить
 Sent command=Отправить команду
 Send delay (s)=Отправить через (с)
@@ -944,7 +944,7 @@ Counts down the number of items passed through@nand only triggers an 'on' comman
 Current countdown=Кол-во предметов которое должно пройти
 Current countdown value.=Кол-во прошедших предметов
 TA3 Item Detector=TA3 Детектор предметов
-TA4 Item Detector=TA3 Детектор предметов
+TA4 Item Detector=TA4 Детектор предметов
 
 ##[ logic/detector.lua ]##
 ##[ logic/logic_block.lua ]##
@@ -1078,7 +1078,7 @@ If 'yes' a received OFF command won't stop the sequencer=Если 'yes', то п
 Reset on reload=Сброс при перезагрузке
 Restart the sequencer when the map block is reloaded=Перезапустить секвенсор при перезагрузке блока карты
 Delay on reload=Задержка при перезагрузке
-Delay in seconds for start of execution when map block is reloaded=
+Delay in seconds for start of execution when map block is reloaded=Задержка в секундах перед началом выполнения при перезагрузке блока карты
 Invalid command!=Неправильная команда
 Stop=Остановить
 Start=Начать
@@ -1133,7 +1133,7 @@ TA3 Door Controller=TA3 Контроллер двери
 Ctrl,Inv=Контроль,Инвентарь
 Exchange=Обмен
 with door sound=с звуком двери
-TA3 Door Controller II=TA3 Контроллер двери
+TA3 Door Controller II=TA3 Контроллер двери II
 Click on all the blocks that are part of the door/gate=Нажмите на все блоки которые являются частью двери/ворот
 Blocks exchanged=Блоки перемещены
 Blocks reset=Переустановить блоки
@@ -1236,7 +1236,7 @@ Remove derrick=Удалить буровую установку
 Drill bits missing=Бурильные трубы отсутствуют
 Drill area is protected=Зона бурения защищена
 item output blocked=выход предмета заблокирован
-Cannot drill @1=
+Cannot drill @1=Невозможно пробурить @1
 Oil Drill Box=Коробка для бурения нефтяных скважин
 
 ##[ oil/explore.lua ]##
@@ -1439,21 +1439,21 @@ TA4 Laser Beam Receiver=TA4 Приемник лазерного луча
 TA4 Isolation Transformer=TA4 Изолирующий трансформатор
 
 ##[ ta5_nodes/ta5_digitizer.lua ]##
-TA5 Digitizer=
-Control,Storage=
-Configured@nItem=
-Needs @1 ku power=
-pull=
-push=
-no configured item=
-No configured item=
+TA5 Digitizer=TA5 Дигитайзер
+Control,Storage=Управление,Хранилище
+Configured@nItem=Настроенный@nпредмет
+Needs @1 ku power=Требуется @1 ку энергии
+pull=извлечение
+push=отправка
+no configured item=нет настроенного предмета
+No configured item=Нет настроенного предмета
 Wrong item returned: expected @1, got @2=Возвращён неверный предмет: ожидался @1, получен @2
-Invalid item type=
+Invalid item type=Неверный тип предмета
 Item not storable (not stackable, has metadata, or is worn)=Предмет нельзя сохранить (не стакается, имеет метаданные или изношен)
-[Digitizer] Stop the Digitizer first!=
+[Digitizer] Stop the Digitizer first!=[Дигитайзер] Сначала остановите Дигитайзер!
 [Digitizer] Storage not empty! Empty the storage first.=[Диджиттайзер] Хранилище не пусто! Сначала очистите хранилище.
-TA5 Control Unit=
-TA5 SSD=
+TA5 Control Unit=TA5 Блок управления
+TA5 SSD=TA5 SSD
 
 ##[ teleport/teleport_pipe.lua ]##
 TA5 Teleport Block Liquids=TA5 Телепортатор жидкостей
@@ -1466,7 +1466,7 @@ Remote block error=Ошибка удаленного блока
 TA5 Teleport Block Items=TA5 Телепортатор предметов
 
 ##[ tools/cordless_screwdriver.lua ]##
-TechAge Cordless Screwdriver=
+TechAge Cordless Screwdriver=TechAge Беспроводная отвёртка
 
 ##[ tools/end_wrench.lua ]##
 Biome=Биом
@@ -1511,4 +1511,4 @@ output: silo expected=Выход: требуется бункер
 output: tank expected=Выход: требуется резервуар
 waste: silo expected=отходы: требуется бункер
 waste: tank expected=отходы: требуется резервуар
-TA3 Detector=ТА3 Детектор
+TA3 Detector=TA3 Детектор
