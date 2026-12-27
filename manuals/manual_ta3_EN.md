@@ -250,6 +250,9 @@ The electric motor takes max. 40 ku of electricity and provides on the other sid
 The TA3 industrial furnace serves as a supplement to normal furnaces. This means that all goods can be produced with "cooking" recipes, even in an industrial furnace. But there are also special recipes that can only be made in an industrial furnace.
 The industrial furnace has its own menu for recipe selection. Depending on the goods in the industrial furnace inventory on the left, the output product can be selected on the right.
 
+For external controllers, the furnace supports the `flush` command (Beduino
+topic 11) to move leftover input items to the output inventory.
+
 The industrial furnace requires electricity (for the booster) and fuel oil / gasoline for the burner. The industrial furnace must be assembled as shown in the plan on the right.
 
 See also TA4 heater.
@@ -913,6 +916,8 @@ With Shift + right click an extended menu can be opened for some blocks. Dependi
 With the programmer, block numbers can be collected from several blocks with a right click and written into a block like a button / switch with a left click.
 If you click in the air, the internal memory is deleted.
 
+The collected numbers can also be written into a TA4 Book. Each action appends the numbers as a new line to the "Numbers" tab. The book also has a "Notes" tab for your own notes.
+
 [ta3_programmer|image]
 
 ### TechAge Trowel / Trowel
@@ -938,14 +943,14 @@ The Techage Screwdriver serves as a replacement for the normal screwdriver. It h
 
 [ta3_screwdriver|image] 
 
-### TechAge Assembly Tool
+### TechAge Cordless Screwdriver
 
-The TechAge Assembly Tool is used to remove and reposition Techage blocks without these blocks losing their block number or being assigned a new number when setting. This is helpful, for example, for quarries, as they often have to be moved.
+The TechAge Cordless Screwdriver is used to remove and reposition Techage blocks without these blocks losing their block number or being assigned a new number when setting. This is helpful, for example, for quarries, as they often have to be moved.
 
 - Left button: Remove a block
 - Right button: Set a block
 
-The block that was previously removed with the assembly tool and is to be placed again must be on the far left of the player inventory.
+The block that was previously removed with the Cordless Screwdriver and is to be placed again must be in hotbar slot 1 (the leftmost slot of the hotbar).
 
-[techage:assembly_tool|image]
+[techage:cordless_screwdriver|image]
 

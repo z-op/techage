@@ -563,6 +563,7 @@ This block has four lamps that can be controlled individually. Each lamp can dis
 ### TA4 Player Detector
 
 Only the appearance of the TA4 player detector has changed. The functionality is the same as with the TA3 player detector.
+In addition, the search radius can be configured via the wrench menu. The radius can be set to 1 to 8 blocks (default: 4).
 
 [ta4_playerdetector|image]
 
@@ -911,6 +912,21 @@ Example: `$send_cmnd(1234, "input", 1)`
 
 [ta4_recipeblock|image]
 
+### TA4 Recipe Adapter
+
+The recipe adapter is a compact block with its own animated layout. It is
+mounted on any side of a TA3 industrial furnace when its recipes are to be
+used externally. It detects the furnace on its back side (like the IOT sensor)
+and provides the furnace's recipes to external controllers
+(Beduino/NanoBasic/NanoC). It can also select the output product.
+
+Right-click the adapter to re-detect the machine.
+
+The recipe list is read via Beduino topics 156/158/193/194/195; topic 64
+selects a recipe.
+
+[ta4_recipe_adapter|image]
+
 ### TA4 Autocrafter
 
 The function corresponds to that of TA3.
@@ -993,7 +1009,7 @@ Here are the additional commands for the Lua controller:
    Example: `$send_cmnd(1234, "config", "default:dirt")`
    With `$send_cmnd(1234, "config", "")` the configuration is deleted
 - `limit` is used to set the number of items for the flow limiter mode:
-   Example: `$send_cmnd(1234, "init", 7)`
+   Example: `$send_cmnd(1234, "limit", 7)`
 
 [ta4_pusher|image]
 
@@ -1095,6 +1111,10 @@ that is not visible and not walkable but prevents the water from flowing back.
 
 The function corresponds to that of TA2, only different chips are produced here.
 The processing power is one chip every 6 s. The block requires 12 ku of electricity for this.
+
+The fab provides its recipes directly to external controllers (Beduino topics
+156/158/193/194/195 for reading, 64 for selecting). A recipe adapter is not
+required for this.
 
 [ta4_electronicfab|image]
 

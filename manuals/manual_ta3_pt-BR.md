@@ -224,6 +224,8 @@ O motor elétrico consome no máximo 40 ku de eletricidade e fornece do outro la
 O forno industrial TA3 serve como complemento aos fornos normais. Isso significa que todos os produtos podem ser fabricados com receitas de "cozimento", mesmo em um forno industrial. No entanto, também existem receitas especiais que só podem ser feitas em um forno industrial.
 O forno industrial possui seu próprio menu para seleção de receitas. Dependendo dos produtos no inventário do forno industrial à esquerda, o produto de saída pode ser selecionado à direita.
 
+Para controladores externos, o forno suporta o comando `flush` (topic Beduino 11) para mover os itens de entrada restantes para o inventário de saída.
+
 O forno industrial requer eletricidade (para o impulsionador) e óleo combustível/gasolina para o queimador. O forno industrial deve ser montado conforme mostrado no plano à direita.
 
 Veja também o aquecedor TA4.
@@ -827,6 +829,8 @@ Com Shift + clique direito, um menu estendido pode ser aberto para alguns blocos
 Com o programador, números de bloco podem ser coletados de vários blocos com um clique direito e gravados em um bloco como um botão / interruptor com um clique esquerdo.
 Se você clicar no ar, a memória interna é apagada.
 
+Os números coletados também podem ser gravados em um Livro TA4. Cada ação adiciona os números como uma nova linha na aba "Numbers". O livro também tem uma aba "Notes" para suas próprias notas.
+
 [ta3_programmer|image]
 
 ### TechAge Trowel / Trowel
@@ -852,16 +856,16 @@ A chave de fenda Techage serve como substituto da chave de fenda normal. Ela pos
 
 [ta3_screwdriver|image] 
 
-### TechAge Assembly Tool
+### TechAge Cordless Screwdriver
 
-A TechAge Assembly Tool é usada para remover e reposicionar blocos Techage sem que esses blocos percam seu número de bloco ou recebam um novo número ao serem configurados. Isso é útil, por exemplo, para pedreiras, já que muitas vezes precisam ser movidas.
+A TechAge Cordless Screwdriver é usada para remover e reposicionar blocos Techage sem que esses blocos percam seu número de bloco ou recebam um novo número ao serem configurados. Isso é útil, por exemplo, para pedreiras, já que muitas vezes precisam ser movidas.
 
 - Botão esquerdo: remover um bloco
 - Botão direito: configurar um bloco
 
-O bloco que foi removido anteriormente com a ferramenta de montagem e que será colocado novamente deve estar no extremo esquerdo do inventário do jogador.
+O bloco que foi removido anteriormente com a Chave de Fenda sem fio e que será colocado novamente deve estar no slot 1 da barra de atalhos (o slot mais à esquerda da hotbar).
 
-[techage:assembly_tool|image]
+[techage:cordless_screwdriver|image]
 
 
 

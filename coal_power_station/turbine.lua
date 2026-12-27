@@ -137,6 +137,8 @@ minetest.register_node("techage:turbine_on", {
 })
 
 Pipe:add_secondary_node_names({"techage:turbine", "techage:turbine_on"})
+Pipe:set_valid_sides("techage:turbine", {"L", "U"})
+Pipe:set_valid_sides("techage:turbine_on", {"L", "U"})
 
 techage.register_node({"techage:turbine", "techage:turbine_on"}, {
 	on_transfer = function(pos, in_dir, topic, payload)
@@ -176,7 +178,7 @@ minetest.register_craft({
 	output = "techage:turbine",
 	recipe = {
 		{"basic_materials:steel_bar", "techage:steam_pipeS", "default:wood"},
-		{"techage:steam_pipeS", "basic_materials:gear_steel", ""},
+		{"techage:steam_pipeS", "basic_materials:gear_steel", "techage:vacuum_tube"},
 		{"default:wood", "techage:iron_ingot", "basic_materials:steel_bar"},
 	},
 })

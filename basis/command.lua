@@ -266,28 +266,6 @@ function techage.repair_number(pos)
 	end
 end
 
--- Like techage.add_node, but use the old number again
-function techage.unpack_node(pos, name, number)
-	if item_handling_node(name) then
-		Tube:after_place_node(pos)
-	end
-	local key = minetest.hash_node_position(pos)
-	NumbersToBeRecycled[key] = nil
-	if number then
-		backend.set_nodepos(number, pos)
-	end
-end
-
--- Like techage.remove_node but don't store the number for this position
-function techage.pack_node(pos, oldnode, number)
-	if number then
-		NodeInfoCache[number] = nil
-	end
-	if oldnode and item_handling_node(oldnode.name) then
-		Tube:after_dig_node(pos)
-	end
-end
-
 -------------------------------------------------------------------
 -- Used by the assembly tool
 -------------------------------------------------------------------
@@ -579,7 +557,7 @@ end
 -- Get the given number of items from the inv. The position within the list
 -- is incremented each time so that different item stacks will be considered.
 -- Returns nil if ItemList is empty.
-function techage.get_items(pos, inv, listname, num)
+function techage.get_items(pos, inv, listname, num, item_name)
 	if inv:is_empty(listname) then
 		return nil
 	end
@@ -589,7 +567,8 @@ function techage.get_items(pos, inv, listname, num)
 	for idx = mem.ta_startpos, mem.ta_startpos+size do
 		idx = (idx % size) + 1
 		local items = inv:get_stack(listname, idx)
-		if items:get_count() > 0 then
+		if items:get_count() > 0 and
+				(not item_name or items:get_name() == item_name) then
 			local taken = items:take_item(num)
 			inv:set_stack(listname, idx, items)
 			mem.ta_startpos = idx
@@ -672,11 +651,14 @@ function techage.check_inv_item(inv, listname, item_name)
 		return 0
 	else
 		local list = inv:get_list(listname)
+		local count = 0
 		for _, item in ipairs(list) do
 			if item:get_name():find(item_name, 1, true) then
-				return item:get_count()
+				count = count + item:get_count()
 			end
 		end
+		print("count: "..count)
+		return count
 	end
 	return 0
 end
@@ -704,6 +686,8 @@ minetest.register_chatcommand("ta_send", {
 })
 
 minetest.register_chatcommand("expoints", {
+	params = "<name> [<points>]",
+	description = "Get or set experience points of a player (server priv required)",
 	privs = {
 	   server = true
 	},
@@ -729,6 +713,7 @@ minetest.register_chatcommand("expoints", {
 })
 
 minetest.register_chatcommand("my_expoints", {
+	description = "Show your own experience points",
 	func = function(name, param)
 		local player = minetest.get_player_by_name(name)
 		if player then

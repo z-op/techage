@@ -86,7 +86,7 @@ return {
     "3,TechAge Trowel / Trowel",
     "3,TA3 chave de cano",
     "3,Techage Screwdriver",
-    "3,TechAge Assembly Tool",
+    "3,TechAge Cordless Screwdriver",
   },
   texts = {
     "Na TA3\\, é importante substituir as máquinas a vapor por máquinas mais potentes movidas a eletricidade.\n"..
@@ -265,6 +265,8 @@ return {
     "\n",
     "O forno industrial TA3 serve como complemento aos fornos normais. Isso significa que todos os produtos podem ser fabricados com receitas de \"cozimento\"\\, mesmo em um forno industrial. No entanto\\, também existem receitas especiais que só podem ser feitas em um forno industrial.\n"..
     "O forno industrial possui seu próprio menu para seleção de receitas. Dependendo dos produtos no inventário do forno industrial à esquerda\\, o produto de saída pode ser selecionado à direita.\n"..
+    "\n"..
+    "Para controladores externos\\, o forno suporta o comando 'flush' (topic Beduino 11) para mover os itens de entrada restantes para o inventário de saída.\n"..
     "\n"..
     "O forno industrial requer eletricidade (para o impulsionador) e óleo combustível/gasolina para o queimador. O forno industrial deve ser montado conforme mostrado no plano à direita.\n"..
     "\n"..
@@ -737,6 +739,8 @@ return {
     "Com o programador\\, números de bloco podem ser coletados de vários blocos com um clique direito e gravados em um bloco como um botão / interruptor com um clique esquerdo.\n"..
     "Se você clicar no ar\\, a memória interna é apagada.\n"..
     "\n"..
+    "Os números coletados também podem ser gravados em um Livro TA4. Cada ação adiciona os números como uma nova linha na aba \"Numbers\". O livro também tem uma aba \"Notes\" para suas próprias notas.\n"..
+    "\n"..
     "\n"..
     "\n",
     "A colher de pedreiro é usada para revestir cabos de energia. Veja também \"Cabo de energia TA\".\n"..
@@ -756,12 +760,12 @@ return {
     "\n"..
     " \n"..
     "\n",
-    "A TechAge Assembly Tool é usada para remover e reposicionar blocos Techage sem que esses blocos percam seu número de bloco ou recebam um novo número ao serem configurados. Isso é útil\\, por exemplo\\, para pedreiras\\, já que muitas vezes precisam ser movidas.\n"..
+    "A TechAge Cordless Screwdriver é usada para remover e reposicionar blocos Techage sem que esses blocos percam seu número de bloco ou recebam um novo número ao serem configurados. Isso é útil\\, por exemplo\\, para pedreiras\\, já que muitas vezes precisam ser movidas.\n"..
     "\n"..
     "  - Botão esquerdo: remover um bloco\n"..
     "  - Botão direito: configurar um bloco\n"..
     "\n"..
-    "O bloco que foi removido anteriormente com a ferramenta de montagem e que será colocado novamente deve estar no extremo esquerdo do inventário do jogador.\n"..
+    "O bloco que foi removido anteriormente com a Chave de Fenda sem fio e que será colocado novamente deve estar no slot 1 da barra de atalhos (o slot mais à esquerda da hotbar).\n"..
     "\n"..
     "\n"..
     "\n",
@@ -853,7 +857,7 @@ return {
     "ta3_trowel",
     "ta3_drill_pipe_wrench",
     "ta3_screwdriver",
-    "techage:assembly_tool",
+    "techage:cordless_screwdriver",
   },
   plans = {
     "",

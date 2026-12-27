@@ -573,6 +573,7 @@ Dieser Block hat vier Lampen, die individuell angesteuert werden können. Jede L
 ### TA4 Spieler Detektor / Player Detector
 
 Beim TA4 Spieler Detektor hat sich nur das Aussehen geändert. Die Funktionalität ist gleich wie beim TA3 Spieler Detektor.
+Zusätzlich kann der Suchradius über das Schraubenschlüsselmenü konfiguriert werden. Der Radius kann auf 1 bis 8 Blöcke eingestellt werden (Standard: 4).
 
 [ta4_playerdetector|image]
 
@@ -919,6 +920,22 @@ Beispiel: `$send_cmnd(1234, "input", 1)`
 
 [ta4_recipeblock|image]
 
+### TA4 Rezept-Adapter / Recipe Adapter
+
+Der Rezept-Adapter ist ein kompakter Block mit eigenem animierten Layout. Er
+wird an einer beliebigen Seite eines TA3 Industrieofens montiert, wenn dessen
+Rezepte extern genutzt werden sollen. Er erkennt den Ofen auf seiner
+Rückseite (wie der IOT-Sensor) und stellt externen Steuerungen
+(Beduino/NanoBasic/NanoC) die Rezepte des Ofens zur Verfügung. Er kann
+außerdem das Ausgangsprodukt auswählen.
+
+Ein Rechtsklick auf den Adapter erkennt die Maschine neu.
+
+Die Rezeptabfrage erfolgt über die Beduino-Topics 156/158/193/194/195, die
+Auswahl über Topic 64.
+
+[ta4_recipe_adapter|image]
+
 ### TA4 Autocrafter
 
 Die Funktion entspricht der von TA3.  
@@ -1107,6 +1124,10 @@ der nicht sichtbar und nicht begehbar ist, aber verhindert, dass das Wasser zur�
 
 Die Funktion entspricht der von TA2, nur werden hier verschiedene Chips produziert.  
 Die Verarbeitungsleistung beträgt ein Chip alle 6 s. Der Block benötigt hierfür 12 ku Strom.
+
+Die Fab stellt ihre Rezepte direkt für externe Steuerungen bereit
+(Beduino-Topics 156/158/193/194/195 zur Abfrage, 64 zur Auswahl). Ein
+Rezept-Adapter wird dafür nicht benötigt.
 
 [ta4_electronicfab|image]
 

@@ -87,7 +87,7 @@ return {
     "3,TechAge Trowel / Trowel",
     "3,TA3 drill pipe wrench",
     "3,Techage Screwdriver",
-    "3,TechAge Assembly Tool",
+    "3,TechAge Cordless Screwdriver",
   },
   texts = {
     "At TA3 it is important to replace the steam-powered machines with more powerful and electric-powered machines.\n"..
@@ -267,6 +267,9 @@ return {
     "\n",
     "The TA3 industrial furnace serves as a supplement to normal furnaces. This means that all goods can be produced with \"cooking\" recipes\\, even in an industrial furnace. But there are also special recipes that can only be made in an industrial furnace.\n"..
     "The industrial furnace has its own menu for recipe selection. Depending on the goods in the industrial furnace inventory on the left\\, the output product can be selected on the right.\n"..
+    "\n"..
+    "For external controllers\\, the furnace supports the 'flush' command (Beduino\n"..
+    "topic 11) to move leftover input items to the output inventory.\n"..
     "\n"..
     "The industrial furnace requires electricity (for the booster) and fuel oil / gasoline for the burner. The industrial furnace must be assembled as shown in the plan on the right.\n"..
     "\n"..
@@ -767,6 +770,8 @@ return {
     "With the programmer\\, block numbers can be collected from several blocks with a right click and written into a block like a button / switch with a left click.\n"..
     "If you click in the air\\, the internal memory is deleted.\n"..
     "\n"..
+    "The collected numbers can also be written into a TA4 Book. Each action appends the numbers as a new line to the \"Numbers\" tab. The book also has a \"Notes\" tab for your own notes.\n"..
+    "\n"..
     "\n"..
     "\n",
     "The trowel is used for plastering power cables. See also \"TA power cable\".\n"..
@@ -786,12 +791,12 @@ return {
     "\n"..
     " \n"..
     "\n",
-    "The TechAge Assembly Tool is used to remove and reposition Techage blocks without these blocks losing their block number or being assigned a new number when setting. This is helpful\\, for example\\, for quarries\\, as they often have to be moved.\n"..
+    "The TechAge Cordless Screwdriver is used to remove and reposition Techage blocks without these blocks losing their block number or being assigned a new number when setting. This is helpful\\, for example\\, for quarries\\, as they often have to be moved.\n"..
     "\n"..
     "  - Left button: Remove a block\n"..
     "  - Right button: Set a block\n"..
     "\n"..
-    "The block that was previously removed with the assembly tool and is to be placed again must be on the far left of the player inventory.\n"..
+    "The block that was previously removed with the Cordless Screwdriver and is to be placed again must be in hotbar slot 1 (the leftmost slot of the hotbar).\n"..
     "\n"..
     "\n"..
     "\n",
@@ -884,7 +889,7 @@ return {
     "ta3_trowel",
     "ta3_drill_pipe_wrench",
     "ta3_screwdriver",
-    "techage:assembly_tool",
+    "techage:cordless_screwdriver",
   },
   plans = {
     "",

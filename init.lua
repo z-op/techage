@@ -13,7 +13,7 @@
 techage = {}
 
 -- Version for compatibility checks, see readme.md/history
-techage.version = 1.23
+techage.version = 1.25
 
 if minetest.get_modpath("tubelib") then
 	error("Techage can't be used together with the mod tubelib!")
@@ -40,6 +40,8 @@ techage.BLEND = minetest.features.use_texture_alpha_string_modes and "blend" or 
 techage.NodeDef = {}  -- node registration info
 
 techage.max_num_forceload_blocks = tonumber(minetest.settings:get("techage_max_num_forceload_blocks")) or 24
+techage.max_active_quarries = tonumber(minetest.settings:get("techage_max_active_quarries")) or 0
+techage.ta5_digitizer_expoints = tonumber(minetest.settings:get("techage_ta5_digitizer_expoints")) or 50
 
 techage.ore_rarity = tonumber(minetest.settings:get("techage_ore_rarity")) or 1
 techage.basalt_sieve_chance = tonumber(minetest.settings:get("techage_basalt_sieve_chance")) or 40
@@ -50,6 +52,8 @@ techage.stair_aliases_enabled = minetest.settings:get_bool("techage_stair_aliase
 techage.disable_lava_above_sea_level = minetest.settings:get_bool("techage_disable_lava_above_sea_level") ~= false
 techage.maximum_move_controller_distance = tonumber(minetest.settings:get("techage_maximum_move_controller_distance")) or 400
 techage.maximum_move_controller_blocks = tonumber(minetest.settings:get("techage_maximum_move_controller_blocks")) or 16
+techage.teleport_tube_max_dist = tonumber(minetest.settings:get("techage_teleport_tube_max_dist")) or 500
+techage.teleport_pipe_max_dist = tonumber(minetest.settings:get("techage_teleport_pipe_max_dist")) or 500
 techage.ammonia_recipes_enabled = minetest.settings:get_bool("techage_ammonia_recipes_enabled") ~= false
 techage.volume_barrel = tonumber(minetest.settings:get("techage_barrel_volume")) or 10
 techage.volume_canister = tonumber(minetest.settings:get("techage_canister_volume")) or 1
@@ -178,7 +182,6 @@ dofile(MP.."/fusion_reactor/gas_pipe.lua")
 
 -- Basic Machines
 dofile(MP.."/basic_machines/consumer.lua")  -- consumer base model
-dofile(MP.."/basic_machines/source.lua")
 dofile(MP.."/basic_machines/pusher.lua")
 dofile(MP.."/basic_machines/foreign_nodes.lua")
 dofile(MP.."/basic_machines/mods_support.lua")
@@ -197,6 +200,7 @@ dofile(MP.."/basic_machines/itemsource.lua")
 dofile(MP.."/basic_machines/recycler.lua")
 dofile(MP.."/basic_machines/concentrator.lua")
 dofile(MP.."/basic_machines/recipeblock.lua")
+dofile(MP.."/basic_machines/recipe_adapter.lua")
 dofile(MP.."/basic_machines/ta5_chest.lua")
 dofile(MP.."/basic_machines/waterremover.lua")
 
@@ -229,7 +233,7 @@ dofile(MP.."/furnace/recipes.lua")
 -- Tools
 dofile(MP.."/tools/trowel.lua")
 dofile(MP.."/tools/end_wrench.lua")
-dofile(MP.."/tools/assembly_tool.lua")
+dofile(MP.."/tools/cordless_screwdriver.lua")
 dofile(MP.."/tools/pipe_wrench.lua")
 dofile(MP.."/basic_machines/blackhole.lua")
 dofile(MP.."/basic_machines/forceload.lua")
@@ -284,6 +288,7 @@ dofile(MP.."/logic/button.lua")
 dofile(MP.."/logic/detector.lua")
 dofile(MP.."/logic/repeater.lua")
 dofile(MP.."/logic/programmer.lua")
+dofile(MP.."/logic/book.lua")
 dofile(MP.."/logic/signallamp.lua")
 dofile(MP.."/logic/sequencer.lua")
 dofile(MP.."/logic/sequencer2.lua")
@@ -326,6 +331,7 @@ if techage.recipe_checker_enabled then
 	dofile(MP.."/recipe_checker.lua")
 end
 dofile(MP.."/.test/sink.lua")
+dofile(MP.."/.test/source.lua")
 dofile(MP.."/.test/testblock.lua")
 
 -- Solar
@@ -453,6 +459,9 @@ dofile(MP.."/observer/observer.lua")
 
 --Compatibility with other mods functions
 dofile(MP.."/basis/compatibility.lua")
+
+-- TA5 Machinery
+dofile(MP.."/ta5_nodes/ta5_digitizer.lua")
 
 -- Prevent other mods from using IE
 techage.IE = nil

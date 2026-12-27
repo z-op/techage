@@ -70,7 +70,7 @@ sched.register(tSched, CALL_RATE1, 1, function(pos, outdir)
 		local resp = control.request(pos, Cable, outdir, "con", "test_plasma")
 		local cnt = count_trues(resp)
 		if cnt ~= EXPECTED_PLASMA_NUM then
-			return S("Plasma ring shape error")
+			return S("Plasma ring shape error\n(@1% found / 100% expected)", math.floor(cnt * 100 / EXPECTED_PLASMA_NUM))
 		end
 		return true
 	end)
@@ -79,7 +79,7 @@ sched.register(tSched, CALL_RATE1, 2, function(pos, outdir)
 		local resp = control.request(pos, Cable, outdir, "con", "test_shell")
 		local cnt = count_trues(resp)
 		if cnt ~= EXPECTED_SHELL_NUM then
-			return S("Shell shape error\n(@1% found / 100% expected)", math.floor(cnt* 100 / EXPECTED_SHELL_NUM))
+			return S("Shell shape error\n(@1 of @2 magnets OK)", cnt, EXPECTED_SHELL_NUM)
 		end
 		return true
 	end)
@@ -94,7 +94,7 @@ sched.register(tSched, CALL_RATE2, 4, function(pos, outdir)
 		local cnt = count_trues(resp)
 		--print("inc_power", cnt)
 		if cnt < 52 then
-			return S("Cooling failed")
+			return S("Cooling failed\n(@1 found / @2 expected)", cnt, 52)
 		end
 		return true
 	end)
@@ -102,13 +102,18 @@ sched.register(tSched, CALL_RATE2, 4, function(pos, outdir)
 local function can_start(pos, nvm)
 	local outdir = networks.side_to_outdir(pos, "L")
 	if not power.power_available(pos, Cable, outdir) then
-		return S("No power")
+		local err = S("No power")
+		minetest.log("warning", "[techage] FR controller @" .. P2S(pos) .. " cannot start: " .. err)
+		return err
 	end
 	outdir = networks.side_to_outdir(pos, "R")
 	control.request(pos, Cable, outdir, "con", "rst_power")
 	for i = 0,4 do
 		local res = tSched[i](pos, outdir)
-		if res ~= true then return res end
+		if res ~= true then
+			minetest.log("warning", "[techage] FR controller @" .. P2S(pos) .. " cannot start: " .. (tostring(res):gsub("\n", " ")))
+			return res
+		end
 	end
 	return true
 end
@@ -118,6 +123,7 @@ local function start_node(pos, nvm)
 	local outdir = networks.side_to_outdir(pos, "R")
 	control.send(pos, Cable, outdir, "con", "on")
 	sched.init(pos)
+	minetest.log("action", "[techage] FR controller @" .. P2S(pos) .. " started")
 end
 
 local function stop_node(pos, nvm)
@@ -159,6 +165,8 @@ local function consume_power(pos, nvm, outdir)
 		local taken = power.consume_power(pos, Cable, outdir, PWR_NEEDED)
 		if techage.is_running(nvm) then
 			if taken < PWR_NEEDED then
+				minetest.log("warning", "[techage] FR controller @" .. P2S(pos) .. " no power (" ..
+					math.floor(taken) .. "/" .. PWR_NEEDED .. ")")
 				State:nopower(pos, nvm, "No power")
 				stop_node(pos, nvm)
 			else
@@ -175,6 +183,7 @@ local function node_timer(pos)
 		local resp = sched.get(pos, tSched, function()
 				return true end)(pos, networks.Flip[outdir])
 		if resp ~= true then
+			minetest.log("warning", "[techage] FR controller @" .. P2S(pos) .. " stopped: " .. (tostring(resp):gsub("\n", " ")))
 			State:fault(pos, nvm, resp)
 			stop_node(pos, nvm)
 		else
@@ -195,10 +204,12 @@ local function on_receive_fields(pos, formname, fields, player)
 		return
 	end
 
+	local nvm = techage.get_nvm(pos)
 	if techage.get_expoints(player) >= EX_POINTS then
-		local nvm = techage.get_nvm(pos)
 		State:state_button_event(pos, nvm, fields)
-		--M(pos):set_string("formspec", formspec(State, pos, nvm))
+	else
+		State:fault(pos, nvm, S("Ex-points missing (@1 < @2)", techage.get_expoints(player), EX_POINTS))
+		M(pos):set_string("formspec", formspec(State, pos, nvm))
 	end
 end
 

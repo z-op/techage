@@ -87,7 +87,7 @@ return {
     "3,TechAge Kelle / Trowel",
     "3,TA3 Bohrgestängezange / TA3 Drill Pipe Wrench",
     "3,Techage Schraubendreher / Screwdriver",
-    "3,TechAge Montagewerkzeug / Assembly Tool",
+    "3,TechAge Akkuschrauber / Cordless Screwdriver",
   },
   texts = {
     "Bei TA3 gilt es\\, die Dampfbetriebenen Maschinen durch leistungsfähigere und mit elektrischem Strom betriebene Maschinen abzulösen.\n"..
@@ -266,6 +266,9 @@ return {
     "\n",
     "Der TA3 Industrieofen dient als Ergänzung zu normalen Ofen (furnace). Damit können alle Waren mit \"Koch\" Rezepten\\, auch im Industrieofen hergestellt werden. Es gibt aber auch spezielle Rezepte\\, die nur im Industrieofen hergestellt werden können.\n"..
     "Der Industrieofen hat sein eigenes Menü zur Rezeptauswahl. Abhängig von den Waren im Industrieofen Inventar links kann rechts das Ausgangsprodukt gewählt werden.\n"..
+    "\n"..
+    "Für externe Steuerungen kann der Ofen mit dem Kommando 'flush'\n"..
+    "(Beduino-Topic 11) restliche Eingangsitems in das Ausgangsinventar verschieben.\n"..
     "\n"..
     "Der Industrieofen benötigt Strom (für das Gebläse) sowie Schweröl/Benzin für den Brenner. Der Industrieofen muss wie im Plan rechts abgebildet\\, zusammen gebaut werden.\n"..
     "\n"..
@@ -768,6 +771,8 @@ return {
     "Mit dem Programmer können Blocknummern mit einem Rechtsklick von mehreren Blöcken eingesammelt und mit einem Linksklick in einen Block wie Taster/Schalter geschrieben werden.\n"..
     "Wird in die Luft geklickt\\, wird der interne Speicher gelöscht.\n"..
     "\n"..
+    "Die eingesammelten Nummern können auch in ein TA4-Buch geschrieben werden. Jeder Vorgang hängt die Nummern als neue Zeile im Tab \"Numbers\" an. Das Buch besitzt zusätzlich einen Tab \"Notes\" für eigene Notizen.\n"..
+    "\n"..
     "\n"..
     "\n",
     "Die Kelle dient zum Verputzen von Stromkabel. Siehe dazu \"TA Stromkabel\".\n"..
@@ -787,12 +792,12 @@ return {
     "\n"..
     "\n"..
     "\n",
-    "Das TechAge Montagewerkzeug dient zum Entfernen und wieder Setzen von Techage Blöcken\\, ohne dass diese Blöcke ihre Blocknummer verlieren\\, bzw. beim Setzen eine neue Nummer zugeteilt bekommen. Dies ist bspw. bei Steinbrechern hilfreich\\, da diese oft umgesetzt werden müssen.\n"..
+    "Das TechAge Akkuschrauber dient zum Entfernen und wieder Setzen von Techage Blöcken\\, ohne dass diese Blöcke ihre Blocknummer verlieren\\, bzw. beim Setzen eine neue Nummer zugeteilt bekommen. Dies ist bspw. bei Steinbrechern hilfreich\\, da diese oft umgesetzt werden müssen.\n"..
     "\n"..
     "  - Linke Taste: Entfernen eines Blocks\n"..
     "  - Rechte Taste: Setzen eines Blocks\n"..
     "\n"..
-    "Der Block\\, der zuvor mit dem Montagewerkzeug entfernt wurde und wieder gesetzt werden soll\\, muss sich im Spieler-Inventar ganz links befinden.\n"..
+    "Der Block\\, der zuvor mit dem Akkuschrauber entfernt wurde und wieder gesetzt werden soll\\, muss sich in Hotbar-Slot 1 (dem ganz linken Slot der Hotbar) befinden.\n"..
     "\n"..
     "\n"..
     "\n",
@@ -885,7 +890,7 @@ return {
     "ta3_trowel",
     "ta3_drill_pipe_wrench",
     "ta3_screwdriver",
-    "techage:assembly_tool",
+    "techage:cordless_screwdriver",
   },
   plans = {
     "",

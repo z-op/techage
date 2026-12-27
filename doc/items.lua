@@ -211,6 +211,7 @@ local items = {
 	ta4_terminal = "techage:terminal3",
 	ta4_autocrafter = "techage:ta4_autocrafter_pas",
 	ta4_recipeblock = "techage:ta4_recipeblock",
+	ta4_recipe_adapter = "techage:ta4_recipe_adapter",
 	ta4_chargedetector = "techage:ta4_chargedetector_off",
 	ta4_gaze_sensor = "techage:ta4_gaze_sensor_off",
 	ta4_nodedetector = "techage:ta4_nodedetector_off",
@@ -229,6 +230,9 @@ local items = {
 	ta5_fr_shell = "techage:ta5_fr_shell",
 	ta5_fr_nucleus = "techage:ta5_fr_nucleus",
 	ta5_fr_controller = "techage:ta5_fr_controller_pas",
+	ta5_digitizer = "techage:ta5_digitizer_pas",
+	ta5_controlunit = "techage:ta5_controlunit",
+	ta5_ssd = "techage:ta5_ssd",
 }
 
 for name, image in pairs(items) do
@@ -237,4 +241,5 @@ for name, image in pairs(items) do
 	doclib.add_manual_image("techage", "FR", name, image)
 	doclib.add_manual_image("techage", "pt-BR", name, image)
 	doclib.add_manual_image("techage", "RU", name, image)
+	doclib.add_manual_image("techage", "ES", name, image)
 end

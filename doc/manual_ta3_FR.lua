@@ -266,6 +266,8 @@ return {
     "Le four industriel TA3 sert de complément aux fours normaux. Cela signifie que toutes les marchandises peuvent être produites avec des recettes de \"cuisson\"\\, même dans un four industriel. Mais il existe également des recettes spéciales qui ne peuvent être réalisées que dans un four industriel.\n"..
     "Le four industriel a son propre menu pour la sélection des recettes. Selon les marchandises dans l'inventaire du four industriel à gauche\\, le produit de sortie peut être sélectionné à droite.\n"..
     "\n"..
+    "Pour les contrôleurs externes\\, le four prend en charge la commande 'flush' (topic Beduino 11) pour déplacer les objets d'entrée restants vers l'inventaire de sortie.\n"..
+    "\n"..
     "Le four industriel nécessite de l'électricité (pour le ventilateur) et du fioul / de l'essence pour le brûleur. Le four industriel doit être assemblé comme indiqué dans le plan à droite.\n"..
     "\n"..
     "Voir aussi TA4 chauffage.\n"..
@@ -730,6 +732,8 @@ return {
     "Avec le programmeur\\, les numéros de bloc peuvent être collectés avec un clic droit de plusieurs blocs et écrits dans un bloc comme un bouton/interrupteur avec un clic gauche.\n"..
     "Si vous cliquez dans l'air\\, la mémoire interne est effacée.\n"..
     "\n"..
+    "Les numéros collectés peuvent aussi être écrits dans un Livre TA4. Chaque action ajoute les numéros comme une nouvelle ligne dans l'onglet \"Numbers\". Le livre dispose aussi d'un onglet \"Notes\" pour vos propres notes.\n"..
+    "\n"..
     "\n"..
     "\n",
     "La truelle est utilisée pour enduire les câbles électriques. Voir aussi \"TA câble électrique\".\n"..
@@ -754,7 +758,7 @@ return {
     "  - Bouton gauche : Retirer un bloc\n"..
     "  - Bouton droit : Placer un bloc\n"..
     "\n"..
-    "Le bloc qui a été précédemment retiré avec l'outil d'assemblage et qui doit être replacé doit être tout à gauche de l'inventaire du joueur.\n"..
+    "Le bloc qui a été précédemment retiré avec le tournevis sans fil et qui doit être replacé doit se trouver dans l'emplacement 1 de la barre de raccourcis (l'emplacement le plus à gauche).\n"..
     "\n"..
     "\n"..
     "\n",
@@ -845,7 +849,7 @@ return {
     "ta3_trowel",
     "ta3_drill_pipe_wrench",
     "ta3_screwdriver",
-    "techage:assembly_tool",
+    "techage:cordless_screwdriver",
   },
   plans = {
     "",
