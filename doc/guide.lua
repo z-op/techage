@@ -279,20 +279,53 @@ minetest.register_craft({
 --
 -- Legacy API functions
 --
+--
+-- Fallback manual chapters
+--
+-- External mods (ta4_jetpack, ta4_addons, ...) register their manual
+-- chapters through techage.add_to_manual. Most of them only ship an
+-- EN chapter set. Staging the EN set and flushing it after all mods
+-- loaded lets us add it to a language only when that language has
+-- no chapter set of its own with the same first title. Without the
+-- staging, every EN chapter set would be appended to every language,
+-- duplicating the localized version once a translation exists.
+--
+local manual_fallbacks = {} -- ordered list of {key = first title, content = chapter set}
+local manual_own_titles = {} -- language -> set of first titles registered through techage.add_to_manual
+
+local function manual_content(titles, texts, items, plans)
+	return {titles = titles, texts = texts, images = items or {}, plans = plans or {}}
+end
+
 function techage.add_to_manual(language, titles, texts, items, plans)
 	if language == "EN" then
-		-- Add English content as fallback to ALL languages
-		-- so that external mods (like signs_bot) that only register
-		-- English content are visible in all localized manuals.
-		for _, lang in ipairs({"DE", "EN", "FR", "pt-BR", "RU", "ES"}) do
-			local content = {titles = titles, texts = texts, images = items or {}, plans = plans or {}}
-			doclib.add_to_manual("techage", lang, content)
+		doclib.add_to_manual("techage", "EN", manual_content(titles, texts, items, plans))
+		local key = titles and titles[1]
+		if key then
+			manual_fallbacks[#manual_fallbacks + 1] = {key = key, content = manual_content(titles, texts, items, plans)}
 		end
 	else
-		local content = {titles = titles, texts = texts, images = items or {}, plans = plans or {}}
-		doclib.add_to_manual("techage", language, content)
+		doclib.add_to_manual("techage", language, manual_content(titles, texts, items, plans))
+		local key = titles and titles[1]
+		if key then
+			manual_own_titles[language] = manual_own_titles[language] or {}
+			manual_own_titles[language][key] = true
+		end
 	end
 end
+
+function techage.flush_manual_fallbacks()
+	for _, fallback in ipairs(manual_fallbacks) do
+		for _, lang in ipairs({"DE", "FR", "pt-BR", "RU", "ES"}) do
+			if not (manual_own_titles[lang] and manual_own_titles[lang][fallback.key]) then
+				doclib.add_to_manual("techage", lang, fallback.content)
+			end
+		end
+	end
+	manual_fallbacks = {}
+end
+
+minetest.register_on_mods_loaded(techage.flush_manual_fallbacks)
 
 function techage.add_manual_items(table_with_items)
 	for name, image in pairs(table_with_items) do
