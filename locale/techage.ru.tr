@@ -187,7 +187,7 @@ No valid start position=Неправильное начальное местоп
 Error: Invalid path !!=Ошибка: неверный путь !!
 
 ##[ basis/fly_lib2.lua ]##
-Invalid node=
+Invalid node=Неверная нода
 
 ##[ basis/fuel_lib.lua ]##
 To add fuel punch@nthis block@nwith a fuel container=Что бы добавить топливо ударьте@nэтот блок@nконтейнером с топливом
@@ -212,7 +212,7 @@ Block has an@nadditional wrench menu=У блока есть@nдополните�
 
 ##[ basis/liquid_lib.lua ]##
 To add liquids punch@nthe tank@nwith a liquid container=Чтобы добавить жидкость, ударьте@nрезервуар@nемкостью с жидкостью
-Liquid Tank=Резервур для жидкости
+Liquid Tank=Резервуар для жидкости
 Allow public access to the tank=Разрешить публичный доступ к резервуару
 
 ##[ basis/pack_lib.lua ]##
@@ -242,7 +242,8 @@ Distance > @1 blocks=Расстояние > @1 блоков
 Ex-points missing (@1 < @2)=Очки опыта отсутствуют (@1 < @2)
 
 ##[ basis/tube_wall_entry.lua ]##
-Tube Wall Entry=Вод трубы в стену
+### axiom RU additions (ported from server localisation) ###
+Tube Wall Entry=Ввод трубы в стену
 
 ##[ basis/tubes.lua ]##
 TechAge Tube=TechAge Труба
@@ -274,8 +275,8 @@ reactor defect or no power=дефект реактора или нет энер�
 catalyst missing=отсутствует катализатор
 wrong catalyst=неправильный катализатор
 output: Invalid recipe=
-silo=
-tank=
+silo=бункер
+tank=резервуар
 output: A @1 is required for @2=
 reactor has no power=у реактора нет энергии
 TA4 Doser=TA4 Дозатор
@@ -368,25 +369,25 @@ Display no: =Номер дисплея:
 TA4 Display XL=TA4 Дисплей XL
 
 ##[ displays/display2.lua ]##
-TA4 Display II=
+TA4 Display II=TA4 Дисплей II
 Select resolution of the display in characters x lines=
-Text color=
+Text color=Цвет текста
 Select color of the screen text (0..63)@nSee chat command '/ta_color64'=
-Background color=
+Background color=Цвет фона
 Select color of the display background (0..63)@nSee chat command '/ta_color64'=
-TA4 Display II XXL inside=
-TA4 Display II XXL outside=
+TA4 Display II XXL inside=TA4 Дисплей II XXL внутренний
+TA4 Display II XXL outside=TA4 Дисплей II XXL внешний
 
 ##[ displays/display2.lua ]##
 ##[ displays/monitor.lua ]##
-Resolution=
+Resolution=Разрешение
 
 ##[ displays/monitor.lua ]##
-Select resolution of the monitor in characters x lines=
-Color=
-Select color of the screen text=
-TA3 CRT Monitor=
-TA3 CRT Monitor no:=
+Select resolution of the monitor in characters x lines=Выбрать разрешение монитора в символах на линию
+Color=Цвет
+Select color of the screen text=Выбрать цвет текста на экране
+TA3 CRT Monitor=ТА3 ЭЛТ монитор
+TA3 CRT Monitor no:=ТА3 ЭЛТ монитор номер:
 
 ##[ energy_storage/generator.lua ]##
 TA4 Generator=TA4 Генератор
@@ -1197,15 +1198,15 @@ TA Rack and Pinion=TA Реечная передача
 TA4 Move Controller=TA4 Контроллер движения
 
 ##[ move_controller/movecontroller2.lua ]##
-Control,Inventory=
-Show start positions=
-Pos 1:=
-Test move=
-Node at pos=
-missing=
-TA4 Move Controller II=
-Distance too large!=
-Command syntax error!=
+Control,Inventory=Управление, Инвентарь
+Show start positions=Показать начальную позицию
+Pos 1:=Позиция 1
+Test move=Тестовое движение
+Node at pos=Нода на позиции
+missing=утрачено
+TA4 Move Controller II=TA4 Контроллер движения II
+Distance too large!=Дистанция слишком велика!
+Command syntax error!=Ошибка синтаксиса команд!
 
 ##[ move_controller/soundblock.lua ]##
 Play=играть
@@ -1218,7 +1219,7 @@ Turn right=Повернуть направо
 Click on all blocks that shall be turned=Нажмите на все блоки которые должны быть повернуты
 
 ##[ observer/observer.lua ]##
-TA3 Observation Window=
+TA3 Observation Window=TA3 Окно Обозрения
 
 ##[ oil/distiller.lua ]##
 TA3 Distillation Tower Base=TA3 Основание дистилляционной колонны
@@ -1510,36 +1511,4 @@ output: silo expected=Выход: требуется бункер
 output: tank expected=Выход: требуется резервуар
 waste: silo expected=отходы: требуется бункер
 waste: tank expected=отходы: требуется резервуар
-
-
-### axiom RU additions (ported from server localisation) ###
-
-Tube Wall Entry=Ввод трубы в стену
-Pos 1:=Позиция 1
-Liquid Tank=Резервуар для жидкости
-TA4 Display II=TA4 Дисплей II
-Test move=Тестовое движение
-Node at pos=Нода на позиции
-missing=утрачено
-TA3 CRT Monitor=ТА3 ЭЛТ монитор
-Resolution=Разрешение
-Invalid node=Неверная нода
-Block=
-Select color of the screen text=Выбрать цвет текста на экране
-TA4 Display II XXL inside=TA4 Дисплей II XXL внутренний
-TA4 Display II XXL outside=TA4 Дисплей II XXL внешний
-Select resolution of the monitor in characters x lines=Выбрать разрешение монитора в символах на линию
-Text color=Цвет текста
-Distance too large!=Дистанция слишком велика!
-Color=Цвет
-Control,Inventory=Управление, Инвентарь
 TA3 Detector=ТА3 Детектор
-at pos.=
-Show start positions=Показать начальную позицию
-tank=резервуар
-silo=бункер
-TA3 Observation Window=TA3 Окно Обозрения
-Background color=Цвет фона
-Command syntax error!=Ошибка синтаксиса команд!
-TA3 CRT Monitor no:=ТА3 ЭЛТ монитор номер:
-TA4 Move Controller II=TA4 Контроллер движения II
