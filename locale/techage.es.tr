@@ -364,7 +364,7 @@ Coal Equivalents=Equivalentes de carbón
 
 ##[ displays/display.lua ]##
 TA4 Display=Pantalla TA4
-Display no: =Pantalla nº: 
+Display no:=Pantalla nº: 
 TA4 Display XL=Pantalla XL TA4
 
 ##[ displays/display2.lua ]##
@@ -570,7 +570,7 @@ Menu=Menú
 Melting Guide=Guía de fundición
 Heat=Calor
 Melting Pot active (heat@==Crisol activo (calor@=
-Melting Pot inactive (heat@==Crisol inactivo (calor@=
+Melting Pot inactive (heat@=0)=Crisol inactivo (calor@=0)
 TA1 Melting Pot=Crisol TA1
 Melting Pot inactive (heat@=0)=Crisol inactivo (calor@=0)
 TA1 Melting=Fundición TA1
@@ -1506,3 +1506,62 @@ Power Source=Fuente de energía
 Axle Power Source=Fuente de energía de eje
 Ele Power Source=Fuente de energía eléctrica
 TechAge Assembly Tool=Herramienta de ensamblaje TechAge
+Help:=
+Functions:=
+function loop(ticks, elapsed)=
+functions:=
+end=
+function init()=
+loop=
+func=
+init=
+or download the PDF file from:=
+See on GitHub for more help:=
+This controller can be programmed in Lua.=
+This controller is used to control and monitor TechAge machines.=
+TA4 Lua Controller=
+Notepad:=
+help=
+notes=
+outp=
+<space for your notes>=
+List=
+Output:=
+GO=
+after/s:=
+THEN  action:=
+IF  cond:=
+Cycle/s:=
+No Battery?=
+The Manual in English:=
+on the CPU time the controller consumes.=
+The needed battery power is directly dependent=
+node distance=
+The battery pack has to be placed near the controller=
+The controller needs battery power to work.=
+The 'notes' tab for your notes.=
+The 'outp' tab is for debugging outputs via 'print'=
+delete row 3=
+copy row 1 to 2=
+exchange rows 1 with row 8=
+Edit command examples:=
+Actions can be delayed. Therefore, the 'after' value can be set=
+another blocks, such as buttons.=
+the controller received a command from=
+0 means, the rule will only be called, if=
+sec=
+The cycle time for each rule is configurable=
+The controller executes all rules cyclically.=
+output a text message to the display=
+send chat messages to the owner=
+switch on/off lamps and machines=
+Actions are:=
+a machine is fault, blocked, standby,...=
+a button is pressed=
+the Player Detector detects a player=
+Examples for conditions are:=
+These rules allow to execute actions based on conditions.=
+IF <condition> THEN <action>=
+Control other nodes by means of rules like:=
+ICTA Controller Help=
+rules=

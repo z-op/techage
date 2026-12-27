@@ -365,7 +365,7 @@ Coal Equivalents=В угольном эквиваленте
 
 ##[ displays/display.lua ]##
 TA4 Display=TA4 Дисплей
-Display no: =Номер дисплея:
+Display no:=Номер дисплея:
 TA4 Display XL=TA4 Дисплей XL
 
 ##[ displays/display2.lua ]##
@@ -571,7 +571,7 @@ Menu=Меню
 Melting Guide=Руководство по плавке
 Heat=Тепло
 Melting Pot active (heat@==Тигель активный (тепло@=
-Melting Pot inactive (heat@==Тигель неактивный (тепло@=
+Melting Pot inactive (heat@=0)=Тигель неактивный (тепло@=0)
 TA1 Melting Pot=TA1 Тигель
 Melting Pot inactive (heat@=0)=Тигель неактивный (тепло@=0)
 TA1 Melting=TA1 Плавление
@@ -1502,6 +1502,11 @@ TA4 Wind Turbine Signal Lamp=TA4 Сигнальная лампа ветряно�
 
 
 ##### not used anymore #####
+Block=Блок
+Cooling failed=Охлаждение не удалось
+Plasma ring shape error=Ошибка формы плазмового кольца
+Shell shape error@n(@1% found / 100% expected)=Ошибка формы оболочки@n(@1% найдено / 100% ожидается)
+at pos.=на поз.
 
 Power Source=Источник энергии
 Axle Power Source=Источник механической энергии
@@ -1512,3 +1517,62 @@ output: tank expected=Выход: требуется резервуар
 waste: silo expected=отходы: требуется бункер
 waste: tank expected=отходы: требуется резервуар
 TA3 Detector=TA3 Детектор
+Help:=Справка:
+Functions:=
+function loop(ticks, elapsed)=function loop(ticks, elapsed)
+functions:=Функции:
+end=end
+function init()=function init()
+loop=loop
+func=func
+init=init
+or download the PDF file from:=или скачайте PDF-файл:
+See on GitHub for more help:=Смотрите на GitHub для получения дополнительной помощи:
+This controller can be programmed in Lua.=Этот контроллер можно программировать на Lua.
+This controller is used to control and monitor TechAge machines.=Этот контроллер используется для управления и мониторинга машин TechAge.
+TA4 Lua Controller=TA4 Lua Контроллер
+Notepad:=Блокнот:
+help=справка
+notes=заметки
+outp=вывод
+<space for your notes>=<место для заметок>
+List=Список
+Output:=Вывод:
+GO=ВЫП
+after/s:=через/с:
+THEN  action:=ТО действие:
+IF  cond:=ЕСЛИ усл:
+Cycle/s:=Цикл/с:
+No Battery?=Нет батареи?
+The Manual in English:=Руководство на английском:
+on the CPU time the controller consumes.=от времени процессора, потребляемого контроллером.
+The needed battery power is directly dependent=Необходимая мощность батареи напрямую зависит
+node distance=расстояние в один блок
+The battery pack has to be placed near the controller=Батарея должна быть размещена рядом с контроллером
+The controller needs battery power to work.=Для работы контроллера требуется батарея.
+The 'notes' tab for your notes.=Вкладка 'notes' для ваших заметок.
+The 'outp' tab is for debugging outputs via 'print'=Вкладка 'outp' предназначена для отладки через 'print'
+delete row 3=удалить строку 3
+copy row 1 to 2=скопировать строку 1 в 2
+exchange rows 1 with row 8=обменять строки 1 и 8
+Edit command examples:=Примеры команд редактирования:
+Actions can be delayed. Therefore, the 'after' value can be set=Действия могут быть отложены. Поэтому можно задать значение 'after'
+another blocks, such as buttons.=других блоков, таких как кнопки.
+the controller received a command from=контроллер получил команду от
+0 means, the rule will only be called, if=0 означает, что правило будет вызвано только в том случае, если
+sec=сек
+The cycle time for each rule is configurable=Время цикла для каждого правила настраивается
+The controller executes all rules cyclically.=Контроллер выполняет все правила циклически.
+output a text message to the display=вывод текстового сообщения на дисплей
+send chat messages to the owner=отправка сообщений владельцу в чат
+switch on/off lamps and machines=включение/выключение ламп и машин
+Actions are:=Действия:
+a machine is fault, blocked, standby,...=машина в состоянии ошибки, блокировки, ожидания,...
+a button is pressed=нажата кнопка
+the Player Detector detects a player=Детектор игроков обнаружил игрока
+Examples for conditions are:=Примеры условий:
+These rules allow to execute actions based on conditions.=Эти правила позволяют выполнять действия на основе условий.
+IF <condition> THEN <action>=ЕСЛИ <условие> ТО <действие>
+Control other nodes by means of rules like:=Управление блоками с помощью правил вида:
+ICTA Controller Help=Справка контроллера ICTA
+rules=правила

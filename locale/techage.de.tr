@@ -364,7 +364,7 @@ Coal Equivalents=Kohleeinheiten
 
 ##[ displays/display.lua ]##
 TA4 Display=TA4 Display
-Display no: =Display Nr.
+Display no:=Display Nr.
 TA4 Display XL=TA4 Display XL
 
 ##[ displays/display2.lua ]##
@@ -570,7 +570,7 @@ Menu=Menü
 Melting Guide=Schmelzführer
 Heat=Hitze
 Melting Pot active (heat@==Schmelztiegel aktiv (Hitze@=
-Melting Pot inactive (heat@==Schmelztiegel inaktiv (Hitze@=
+Melting Pot inactive (heat@=0)=Schmelztiegel inaktiv (Hitze@=0)
 TA1 Melting Pot=TA1 Schmelztiegel
 Melting Pot inactive (heat@=0)=Schmelztiegel inaktiv (Hitze@=0)
 TA1 Melting=TA1 Schmelzen
@@ -1512,3 +1512,66 @@ Test Generator=Test Generator
 Test Storage=Test Speicher
 TA3 Detector=TA3 Detektor
 output: Empty @1 or @2 with @3 expected=Leeres/Leerer @1 oder @2 mit @3 erwartet
+Shell shape error@n(@1% found / 100% expected)=Hüllenformfehler@n(@1% erkannt / 100% erwartet)
+Plasma ring shape error=Formfehler des Plasmarings
+Cooling failed=Kühlung ausgefallen
+Block=
+Help:=
+Functions:=
+function loop(ticks, elapsed)=
+functions:=
+end=
+function init()=
+loop=
+func=
+init=
+or download the PDF file from:=
+See on GitHub for more help:=
+This controller can be programmed in Lua.=
+This controller is used to control and monitor TechAge machines.=
+TA4 Lua Controller=
+Notepad:=
+help=
+notes=
+outp=
+<space for your notes>=
+List=
+Output:=
+GO=
+after/s:=
+THEN  action:=
+IF  cond:=
+Cycle/s:=
+No Battery?=
+The Manual in English:=
+on the CPU time the controller consumes.=
+The needed battery power is directly dependent=
+node distance=
+The battery pack has to be placed near the controller=
+The controller needs battery power to work.=
+The 'notes' tab for your notes.=
+The 'outp' tab is for debugging outputs via 'print'=
+delete row 3=
+copy row 1 to 2=
+exchange rows 1 with row 8=
+Edit command examples:=
+Actions can be delayed. Therefore, the 'after' value can be set=
+another blocks, such as buttons.=
+the controller received a command from=
+0 means, the rule will only be called, if=
+sec=
+The cycle time for each rule is configurable=
+The controller executes all rules cyclically.=
+output a text message to the display=
+send chat messages to the owner=
+switch on/off lamps and machines=
+Actions are:=
+a machine is fault, blocked, standby,...=
+a button is pressed=
+the Player Detector detects a player=
+Examples for conditions are:=
+These rules allow to execute actions based on conditions.=
+IF <condition> THEN <action>=
+Control other nodes by means of rules like:=
+ICTA Controller Help=
+rules=

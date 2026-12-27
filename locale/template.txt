@@ -364,7 +364,7 @@ Coal Equivalents=
 
 ##[ displays/display.lua ]##
 TA4 Display=
-Display no: =
+Display no:=
 TA4 Display XL=
 
 ##[ displays/display2.lua ]##
@@ -570,7 +570,7 @@ Menu=
 Melting Guide=
 Heat=
 Melting Pot active (heat@==
-Melting Pot inactive (heat@==
+Melting Pot inactive (heat@=0)=
 TA1 Melting Pot=
 Melting Pot inactive (heat@=0)=
 TA1 Melting=
@@ -1498,3 +1498,66 @@ TA4 Rotor Blade=
 
 ##[ wind_turbine/signallamp.lua ]##
 TA4 Wind Turbine Signal Lamp=
+Block=
+Help:=
+Functions:=
+function loop(ticks, elapsed)=
+functions:=
+end=
+function init()=
+loop=
+func=
+init=
+or download the PDF file from:=
+See on GitHub for more help:=
+This controller can be programmed in Lua.=
+This controller is used to control and monitor TechAge machines.=
+TA4 Lua Controller=
+Notepad:=
+help=
+notes=
+outp=
+<space for your notes>=
+List=
+Output:=
+GO=
+after/s:=
+THEN  action:=
+IF  cond:=
+Cycle/s:=
+No Battery?=
+The Manual in English:=
+on the CPU time the controller consumes.=
+The needed battery power is directly dependent=
+node distance=
+The battery pack has to be placed near the controller=
+The controller needs battery power to work.=
+The 'notes' tab for your notes.=
+The 'outp' tab is for debugging outputs via 'print'=
+delete row 3=
+copy row 1 to 2=
+exchange rows 1 with row 8=
+Edit command examples:=
+Actions can be delayed. Therefore, the 'after' value can be set=
+another blocks, such as buttons.=
+the controller received a command from=
+0 means, the rule will only be called, if=
+sec=
+The cycle time for each rule is configurable=
+The controller executes all rules cyclically.=
+output a text message to the display=
+send chat messages to the owner=
+switch on/off lamps and machines=
+Actions are:=
+a machine is fault, blocked, standby,...=
+a button is pressed=
+the Player Detector detects a player=
+Examples for conditions are:=
+These rules allow to execute actions based on conditions.=
+IF <condition> THEN <action>=
+Control other nodes by means of rules like:=
+ICTA Controller Help=
+rules=
+Ele Power Source=
+Axle Power Source=
+Power Source=
